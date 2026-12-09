@@ -1,11 +1,10 @@
 <header class="topbar">
-  <a class="brand" href="/">
-    <span class="brand-mark">GW</span>
-    <span class="brand-copy">
-      <strong><%= site.brandTitle %></strong>
-      <small><%= site.brandSubtitle %></small>
-    </span>
+  <a class="brand" href="/" data-site-root aria-label="aitrd.xyz">
+    <span class="brand-mark">ZH</span>
+    <span class="brand-home">aitrd.xyz</span>
   </a>
+  <span class="brand-sep" aria-hidden="true">/</span>
+  <a class="brand-app" href="/"><%= site.brandTitle %></a>
 
   <button class="topbar-toggle" type="button" aria-expanded="false" aria-controls="topnav-menu">
     <span></span>

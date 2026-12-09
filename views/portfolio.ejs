@@ -7,12 +7,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css?v=20260427-holding-actions-menu" />
     <link rel="stylesheet" href="/portfolio-legacy.css?v=20260425-option-settlement" />
     <link rel="stylesheet" href="/portfolio-bridge.css?v=20260427-holding-actions-menu" />
+    <link rel="stylesheet" href="/theme.css?v=20261209" />
   </head>
   <body class="portfolio-page" data-page="<%= page.pageKey %>">
     <% const isTransactionsPage = page.pageKey === "portfolio-transactions"; %>
@@ -114,7 +115,7 @@
                   密码
                   <input id="auth-password" type="password" autocomplete="current-password" />
                 </label>
-                <p class="form-hint">输入用户名和密码后，已存在用户会直接登录；新用户会自动注册并登录。首个注册用户会自动接管当前数据库里尚未归属的历史持仓。</p>
+                <p class="form-hint">输入用户名和密码后，已存在用户会直接登录；新用户会自动注册并登录。每个账户的数据相互独立。</p>
                 <button id="auth-submit-btn" type="submit" class="primary-button">继续</button>
               </form>
             </div>

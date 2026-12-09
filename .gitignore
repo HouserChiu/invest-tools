@@ -8,3 +8,6 @@ server-backups/
 dist/
 .wrangler/
 .dev.vars
+
+# Database exports contain real user data — never commit them
+cloudflare/d1/seed*.sql

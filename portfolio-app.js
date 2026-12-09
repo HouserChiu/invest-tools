@@ -1893,8 +1893,10 @@ function populateForm(holding) {
   setPriceLookupStatus("已载入这条持仓，修改代码或关键字段后可重新获取 T-1 价格。");
 }
 
+const BASE_PATH = document.documentElement.dataset.basePath || "";
+
 async function request(url, options = {}) {
-  const response = await fetch(url, {
+  const response = await fetch(`${BASE_PATH}${url}`, {
     credentials: "same-origin",
     headers: {
       "Content-Type": "application/json",

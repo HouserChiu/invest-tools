@@ -6,11 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
     {
-      "pattern": "aitrd.xyz/*",
+      "pattern": "aitrd.xyz/tools/investment-tracker*",
       "zone_name": "aitrd.xyz"
     },
     {
-      "pattern": "www.aitrd.xyz/*",
+      "pattern": "www.aitrd.xyz/tools/investment-tracker*",
       "zone_name": "aitrd.xyz"
     }
   ],
@@ -26,6 +26,7 @@
     }
   ],
   "vars": {
+    "BASE_PATH": "/tools/investment-tracker",
     "LEGACY_API_ORIGIN": "",
     "PUBLIC_HOST": "",
     "PUBLIC_PORT": "0"
