@@ -7,14 +7,22 @@
           "label": "香港",
           "href": "/sim/hk",
           "children": [
-            { "kicker": "SIM 01", "label": "游惠宝", "target": "sim-hk-youhuibao" }
+            {
+              "kicker": "SIM 01",
+              "label": "游惠宝",
+              "target": "sim-hk-youhuibao"
+            }
           ]
         },
         {
           "label": "美国",
           "href": "/sim/us",
           "children": [
-            { "kicker": "SIM 01", "label": "Tello", "target": "sim-us-tello" }
+            {
+              "kicker": "SIM 01",
+              "label": "Tello",
+              "target": "sim-us-tello"
+            }
           ]
         }
       ]
@@ -27,39 +35,56 @@
       "sidebar": "sim",
       "title": "电话卡",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "电话卡" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "电话卡"
+        }
       ],
       "hero": {
-        "eyebrow": "SIM Cards",
-        "title": "电话卡部分覆盖香港卡和美国卡方案",
-        "description": "电话卡不是配角。它直接影响开户验证码、支付验证、账号维护和跨境日常使用，所以需要单独整理成独立栏目。",
-        "tag": "Support Layer",
-        "panelTitle": "电话卡基础设施同样重要",
-        "panelBody": "香港卡更偏向香港银行卡和香港券商场景，美国卡更偏向验证、WiFi Calling 和美区服务访问。",
-        "badges": ["香港", "美卡", "收码", "支付"],
+        "eyebrow": "电话卡",
+        "title": "一个能长期收验证码的境外号码",
+        "description": "境外银行卡、券商和各种海外服务都绑定手机号。号码一旦失效，登录、转账、改资料都会受影响。这一栏讲怎么拿到香港和美国号码，以及怎么用较低的成本长期保号。",
+        "tag": "怎么选",
+        "panelTitle": "香港号码和美国号码",
+        "panelBody": "香港号码主要配合香港银行卡和券商使用；美国号码用于美区 Apple ID、Google 和美国券商的验证。两种号码人在国内都能收短信：香港卡靠漫游，美国卡可以用 Wi-Fi 通话。",
+        "badges": [
+          "香港号码",
+          "美国号码",
+          "eSIM",
+          "保号"
+        ],
         "actions": [
-          { "label": "看香港电话卡", "href": "/sim/hk" },
-          { "label": "看美卡", "href": "/sim/us", "style": "ghost" }
+          {
+            "label": "香港号码",
+            "href": "/sim/hk"
+          },
+          {
+            "label": "美国号码",
+            "href": "/sim/us",
+            "style": "ghost"
+          }
         ]
       },
       "sections": [
         {
           "kind": "cards",
-          "eyebrow": "Categories",
-          "title": "电话卡地区分类",
+          "eyebrow": "地区",
+          "title": "按地区选",
           "items": [
             {
               "tag": "HK",
               "title": "香港",
-              "body": "收录香港号码、收码、保号与开户协同场景，当前从游惠宝开始。",
+              "body": "游惠宝：拿到一个香港号码，实名登记怎么处理，长期保号的成本怎么看。",
               "href": "/sim/hk",
               "accent": "accent-sand"
             },
             {
               "tag": "US",
               "title": "美国",
-              "body": "收录美国号码、eSIM、WiFi Calling 与长期保号方案，当前从 Tello 开始。",
+              "body": "Tello：自选套餐、eSIM、Wi-Fi 通话，人在国外也能收发美国短信。",
               "href": "/sim/us",
               "accent": "accent-teal"
             }
@@ -73,44 +98,31 @@
       "sidebar": "sim",
       "title": "电话卡 - 香港电话卡",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "电话卡", "href": "/sim" },
-        { "label": "香港电话卡" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "电话卡",
+          "href": "/sim"
+        },
+        {
+          "label": "香港电话卡"
+        }
       ],
-      "hero": {
-        "eyebrow": "HK SIM",
-        "title": "香港电话卡按方案整理",
-        "description": "收录游惠宝，以及套餐、资费和与开户场景的关系。",
-        "tag": "Current Focus",
-        "panelTitle": "从具体方案开始",
-        "panelBody": "可继续扩展更多香港电话卡。",
-        "badges": ["香港", "游惠宝", "收码", "出海"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "sim-hk-tabs",
-          "eyebrow": "Plans",
-          "title": "香港电话卡按方案展开",
-          "copy": "左侧选香港，再切换游惠宝，右侧直接看 md 内容。",
-          "primary": {
-            "kicker": "Region",
-            "label": "香港",
-            "note": "点击后展开电话卡方案"
-          },
           "groups": [
             {
               "id": "sim-hk-group",
               "kicker": "Plans",
               "label": "电话卡方案",
-              "description": "收录游惠宝，并可扩展其他香港电话卡。",
-              "badges": ["游惠宝"],
               "banks": [
                 {
                   "id": "sim-hk-youhuibao",
-                  "tag": "SIM 01",
                   "name": "游惠宝",
-                  "description": "收录开通、用途、保号和与开户场景的关系。",
                   "markdownPath": "content/sim/hk/youhuibao.md"
                 }
               ]
@@ -125,44 +137,31 @@
       "sidebar": "sim",
       "title": "电话卡 - 美卡",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "电话卡", "href": "/sim" },
-        { "label": "美卡" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "电话卡",
+          "href": "/sim"
+        },
+        {
+          "label": "美卡"
+        }
       ],
-      "hero": {
-        "eyebrow": "US SIM",
-        "title": "美国电话卡按方案整理",
-        "description": "收录 Tello，以及用途、WiFi Calling 和长期保号经验。",
-        "tag": "Current Focus",
-        "panelTitle": "从常见方案开始",
-        "panelBody": "可继续扩展更多美国电话卡和使用场景。",
-        "badges": ["美卡", "Tello", "WiFi Calling", "验证"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "sim-us-tabs",
-          "eyebrow": "Plans",
-          "title": "美国电话卡按方案展开",
-          "copy": "左侧选美国，再切换 Tello，右侧直接看 md 内容。",
-          "primary": {
-            "kicker": "Region",
-            "label": "美国",
-            "note": "点击后展开电话卡方案"
-          },
           "groups": [
             {
               "id": "sim-us-group",
               "kicker": "Plans",
               "label": "电话卡方案",
-              "description": "收录 Tello，并可扩展更多美国电话卡。",
-              "badges": ["Tello"],
               "banks": [
                 {
                   "id": "sim-us-tello",
-                  "tag": "SIM 01",
                   "name": "Tello",
-                  "description": "收录开通方式、月费、eSIM、WiFi Calling 和长期保号经验。",
                   "markdownPath": "content/sim/us/tello.md"
                 }
               ]

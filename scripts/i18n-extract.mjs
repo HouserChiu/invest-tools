@@ -1,7 +1,8 @@
 // Lists Chinese UI strings that have no English entry in i18n/en.json yet.
 // Sources: rendered pages (without Markdown article bodies), t("...") calls in
 // portfolio-app.js, and error messages the Worker API returns.
-// Usage: node scripts/i18n-extract.mjs  -> writes i18n/missing.json
+// Usage: node scripts/i18n-extract.mjs [--prune]  -> writes i18n/missing.json;
+//        --prune also drops entries from i18n/en.json that nothing uses any more.
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -70,6 +71,13 @@ for (const file of await listFiles("src/worker")) {
 
 const dictionary = loadDictionary(ROOT_DIR);
 const missing = [...strings].filter((text) => dictionary[text] === undefined);
+
+if (process.argv.includes("--prune")) {
+  const kept = Object.fromEntries(Object.entries(dictionary).filter(([text]) => strings.has(text)));
+  const dropped = Object.keys(dictionary).length - Object.keys(kept).length;
+  await fs.writeFile(path.join(ROOT_DIR, "i18n", "en.json"), `${JSON.stringify(kept, null, 2)}\n`, "utf8");
+  console.log(`pruned ${dropped} unused entries from i18n/en.json`);
+}
 await fs.mkdir(path.join(ROOT_DIR, "i18n"), { recursive: true });
 await fs.writeFile(path.join(ROOT_DIR, "i18n", "missing.json"), `${JSON.stringify(missing, null, 2)}\n`, "utf8");
 console.log(`${strings.size} UI strings, ${missing.length} missing an English translation -> i18n/missing.json`);

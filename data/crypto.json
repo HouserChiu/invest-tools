@@ -7,53 +7,121 @@
           "label": "开户",
           "href": "/crypto/accounts",
           "children": [
-            { "kicker": "Exchange 01", "label": "OKX", "target": "crypto-account-okx" },
-            { "kicker": "Exchange 02", "label": "Binance", "target": "crypto-account-binance" },
-            { "kicker": "Exchange 03", "label": "Bitget", "target": "crypto-account-bitget" },
-            { "kicker": "Exchange 04", "label": "SafePal", "target": "crypto-account-safepal" },
-            { "kicker": "Exchange 05", "label": "Bybit", "target": "crypto-account-bybit" }
+            {
+              "kicker": "Exchange 01",
+              "label": "OKX",
+              "target": "crypto-account-okx"
+            },
+            {
+              "kicker": "Exchange 02",
+              "label": "Binance",
+              "target": "crypto-account-binance"
+            },
+            {
+              "kicker": "Exchange 03",
+              "label": "Bitget",
+              "target": "crypto-account-bitget"
+            },
+            {
+              "kicker": "Exchange 04",
+              "label": "SafePal",
+              "target": "crypto-account-safepal"
+            },
+            {
+              "kicker": "Exchange 05",
+              "label": "Bybit",
+              "target": "crypto-account-bybit"
+            }
           ]
         },
         {
           "label": "入金",
           "href": "/crypto/funding",
           "children": [
-            { "kicker": "Method 01", "label": "C2C", "target": "crypto-funding-c2c" },
-            { "kicker": "Method 02", "label": "链上转入", "target": "crypto-funding-onchain" }
+            {
+              "kicker": "Method 01",
+              "label": "C2C",
+              "target": "crypto-funding-c2c"
+            },
+            {
+              "kicker": "Method 02",
+              "label": "链上转入",
+              "target": "crypto-funding-onchain"
+            }
           ]
         },
         {
           "label": "出金",
           "href": "/crypto/withdrawal",
           "children": [
-            { "kicker": "Method 01", "label": "C2C", "target": "crypto-withdrawal-c2c" },
-            { "kicker": "Method 02", "label": "卓锐证券", "target": "crypto-withdrawal-zr" }
+            {
+              "kicker": "Method 01",
+              "label": "C2C",
+              "target": "crypto-withdrawal-c2c"
+            },
+            {
+              "kicker": "Method 02",
+              "label": "卓锐证券",
+              "target": "crypto-withdrawal-zr"
+            }
           ]
         },
         {
           "label": "消费",
           "href": "/crypto/spending",
           "children": [
-            { "kicker": "Card 01", "label": "Bitget", "target": "crypto-spending-bitget" },
-            { "kicker": "Card 02", "label": "Bybit", "target": "crypto-spending-bybit" },
-            { "kicker": "Card 03", "label": "SafePal", "target": "crypto-spending-safepal" }
+            {
+              "kicker": "Card 01",
+              "label": "Bitget",
+              "target": "crypto-spending-bitget"
+            },
+            {
+              "kicker": "Card 02",
+              "label": "Bybit",
+              "target": "crypto-spending-bybit"
+            },
+            {
+              "kicker": "Card 03",
+              "label": "SafePal",
+              "target": "crypto-spending-safepal"
+            }
           ]
         },
         {
           "label": "链上流转",
           "href": "/crypto/onchain",
           "children": [
-            { "kicker": "Flow 01", "label": "转账", "target": "crypto-onchain-transfer" },
-            { "kicker": "Flow 02", "label": "跨链桥", "target": "crypto-onchain-bridge" }
+            {
+              "kicker": "Flow 01",
+              "label": "转账",
+              "target": "crypto-onchain-transfer"
+            },
+            {
+              "kicker": "Flow 02",
+              "label": "跨链桥",
+              "target": "crypto-onchain-bridge"
+            }
           ]
         },
         {
           "label": "美股链上投资",
           "href": "/crypto/onchain-us-stocks",
           "children": [
-            { "kicker": "Venue 01", "label": "Kraken", "target": "crypto-onchain-us-stocks-kraken" },
-            { "kicker": "Venue 02", "label": "Bybit", "target": "crypto-onchain-us-stocks-bybit" },
-            { "kicker": "Venue 03", "label": "Gate", "target": "crypto-onchain-us-stocks-gate" }
+            {
+              "kicker": "Venue 01",
+              "label": "Kraken",
+              "target": "crypto-onchain-us-stocks-kraken"
+            },
+            {
+              "kicker": "Venue 02",
+              "label": "Bybit",
+              "target": "crypto-onchain-us-stocks-bybit"
+            },
+            {
+              "kicker": "Venue 03",
+              "label": "Gate",
+              "target": "crypto-onchain-us-stocks-gate"
+            }
           ]
         }
       ]
@@ -66,34 +134,87 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币"
+        }
       ],
       "hero": {
-        "eyebrow": "Offshore Crypto",
-        "title": "加密货币内容按交易所、资金流和链上使用组织",
-        "description": "加密货币部分按交易所开户、法币入金、出金、加密货币卡、链上流转和链上美股直接拆分，方便按真实动作查找。",
-        "tag": "Crypto Topics",
-        "panelTitle": "按动作拆分的加密货币指南",
-        "panelBody": "从开户、入金、出金到链上转账和消费，所有内容都按可执行路径组织，适合日常使用和持续维护。",
-        "badges": ["交易所", "C2C", "链上", "U 卡"],
+        "eyebrow": "加密货币",
+        "title": "从注册交易所，到把币转出去、花出去",
+        "description": "按实际使用的顺序：先注册交易所，再入金，然后是链上转账、出金和消费，最后是用加密货币交易美股。C2C 交易在中国大陆有法律风险，也有银行卡被冻结的风险，相关文章里单独写了。",
+        "tag": "先读这一篇",
+        "panelTitle": "转账之前，先弄懂链和 gas",
+        "panelBody": "加密货币里最常见的损失往往不是行情，而是操作失误：选错链、漏填 Memo、钱包里没有 gas。第一次转账之前，先看「链上流转」里的两篇。",
+        "badges": [
+          "交易所",
+          "钱包",
+          "链上转账",
+          "加密货币卡"
+        ],
         "actions": [
-          { "label": "看开户", "href": "/crypto/accounts" },
-          { "label": "看链上流转", "href": "/crypto/onchain", "style": "ghost" }
+          {
+            "label": "交易所注册",
+            "href": "/crypto/accounts"
+          },
+          {
+            "label": "链上流转",
+            "href": "/crypto/onchain",
+            "style": "ghost"
+          }
         ]
       },
       "sections": [
         {
           "kind": "next-links",
-          "eyebrow": "Topics",
-          "title": "加密货币栏目主题",
+          "eyebrow": "目录",
+          "title": "这一栏的内容",
           "items": [
-            { "tag": "01", "title": "开户", "body": "整理 OKX、Binance、Bitget、SafePal、Bybit 等平台的注册与 KYC 路径。", "href": "/crypto/accounts", "accent": "accent-rose" },
-            { "tag": "02", "title": "入金", "body": "覆盖 C2C 与链上转入两种主流入金路径。", "href": "/crypto/funding", "accent": "accent-teal" },
-            { "tag": "03", "title": "出金", "body": "覆盖 C2C 卖币与券商承接港币等出金场景。", "href": "/crypto/withdrawal", "accent": "accent-sand" },
-            { "tag": "04", "title": "消费", "body": "整理 U 卡、支付链路和日常消费场景。", "href": "/crypto/spending", "accent": "accent-lime" },
-            { "tag": "05", "title": "链上流转", "body": "整理转账、gas、跨链桥与平台之间的资产调度。", "href": "/crypto/onchain", "accent": "accent-gold" },
-            { "tag": "06", "title": "美股链上投资", "body": "收录链上美股平台、优势与结构性限制。", "href": "/crypto/onchain-us-stocks", "accent": "accent-ink" }
+            {
+              "tag": "01",
+              "title": "开户",
+              "body": "OKX、币安、Bitget、Bybit 的注册和身份验证，以及注册后先做的安全设置；SafePal 钱包的创建和备份。",
+              "href": "/crypto/accounts",
+              "accent": "accent-rose"
+            },
+            {
+              "tag": "02",
+              "title": "入金",
+              "body": "用 C2C 买入第一笔币，或者从其他交易所、钱包链上转入。",
+              "href": "/crypto/funding",
+              "accent": "accent-teal"
+            },
+            {
+              "tag": "03",
+              "title": "出金",
+              "body": "C2C 卖币的风险和做法，以及通过持牌券商把币换成港币。",
+              "href": "/crypto/withdrawal",
+              "accent": "accent-sand"
+            },
+            {
+              "tag": "04",
+              "title": "消费",
+              "body": "Bitget、Bybit 的加密货币卡，以及 SafePal × Fiat24 的银行账户和卡。",
+              "href": "/crypto/spending",
+              "accent": "accent-lime"
+            },
+            {
+              "tag": "05",
+              "title": "链上流转",
+              "body": "怎么选链、gas 费怎么付、各条链大概多少手续费，以及跨链桥的用法和风险。",
+              "href": "/crypto/onchain",
+              "accent": "accent-gold"
+            },
+            {
+              "tag": "06",
+              "title": "美股链上投资",
+              "body": "在 Bybit、Gate、Kraken 交易代币化美股：它是什么，有什么好处和代价。",
+              "href": "/crypto/onchain-us-stocks",
+              "accent": "accent-ink"
+            }
           ]
         }
       ]
@@ -104,72 +225,51 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 开户",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "开户" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "开户"
+        }
       ],
-      "hero": {
-        "eyebrow": "Crypto Accounts",
-        "title": "开户页按交易所整理",
-        "description": "收录各交易所的开户流程、可用性和使用前提。",
-        "tag": "Exchange Accounts",
-        "panelTitle": "先把交易所入口收齐",
-        "panelBody": "可继续扩展地区限制、资金流和使用分工。",
-        "badges": ["交易所", "开户", "地区", "可用性"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-account-tabs",
-          "eyebrow": "Exchanges",
-          "title": "开户按交易所展开",
-          "copy": "左侧先选开户，再切换具体交易所，右侧直接看开户流程。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "开户",
-            "note": "点击后展开交易所标签"
-          },
           "groups": [
             {
               "id": "crypto-account-group",
               "kicker": "Exchanges",
               "label": "交易所",
-              "description": "收录 OKX、Binance、Bitget、SafePal、Bybit 五家，侧重开户流程和使用前提。",
-              "badges": ["OKX", "Binance", "Bitget", "SafePal", "Bybit"],
               "banks": [
                 {
                   "id": "crypto-account-okx",
-                  "tag": "Exchange 01",
                   "name": "OKX",
-                  "description": "注册路径清楚，邮箱和手机号都要绑定，KYC 提交后通常在 24 小时内出结果。",
                   "markdownPath": "content/crypto/accounts/okx.md"
                 },
                 {
                   "id": "crypto-account-binance",
-                  "tag": "Exchange 02",
                   "name": "Binance",
-                  "description": "Binance 的主线是先注册，再完成 KYC；未完成身份验证时功能会受限。",
                   "markdownPath": "content/crypto/accounts/binance.md"
                 },
                 {
                   "id": "crypto-account-bitget",
-                  "tag": "Exchange 03",
                   "name": "Bitget",
-                  "description": "Bitget 注册步骤较轻，邮箱或手机号即可先建账户，完整功能仍需补 KYC。",
                   "markdownPath": "content/crypto/accounts/bitget.md"
                 },
                 {
                   "id": "crypto-account-safepal",
-                  "tag": "Exchange 04",
                   "name": "SafePal",
-                  "description": "SafePal 是去中心化钱包，不是传统中心化交易所开户逻辑；钱包本身不需要注册和 KYC。",
                   "markdownPath": "content/crypto/accounts/safepal.md"
                 },
                 {
                   "id": "crypto-account-bybit",
-                  "tag": "Exchange 05",
                   "name": "Bybit",
-                  "description": "Bybit 注册入口和 KYC 路径都很清晰，邮箱注册更适合长期持有和管理账户。",
                   "markdownPath": "content/crypto/accounts/bybit.md"
                 }
               ]
@@ -184,51 +284,36 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 入金",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "入金" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "入金"
+        }
       ],
-      "hero": {
-        "eyebrow": "Crypto Funding",
-        "title": "入金页聚焦 C2C 和链上转入",
-        "description": "收录 C2C 和链上转入两种常见入金方式。",
-        "tag": "Funding",
-        "panelTitle": "按常用路径整理",
-        "panelBody": "可继续扩展平台差异、到账速度和风控体验。",
-        "badges": ["C2C", "链上转入", "交易所", "到账"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-funding-tabs",
-          "eyebrow": "Funding",
-          "title": "入金按方式展开",
-          "copy": "左侧先选入金，再切换 C2C 或链上转入，右侧直接看流程和注意事项。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "入金",
-            "note": "点击后展开入金方式"
-          },
           "groups": [
             {
               "id": "crypto-funding-group",
               "kicker": "Methods",
               "label": "入金方式",
-              "description": "收录 C2C 和链上转入两条主线，侧重流程、到账和风险点。",
-              "badges": ["C2C", "链上转入"],
               "banks": [
                 {
                   "id": "crypto-funding-c2c",
-                  "tag": "Method 01",
                   "name": "C2C",
-                  "description": "用法币直接向平台商家买币，到账后再转入现货账户，是多数人最常用的起步方式。",
                   "markdownPath": "content/crypto/funding/c2c.md"
                 },
                 {
                   "id": "crypto-funding-onchain",
-                  "tag": "Method 02",
                   "name": "链上转入",
-                  "description": "从其他钱包或交易所把币转进当前平台，重点是网络一致、地址正确、Memo 填写完整。",
                   "markdownPath": "content/crypto/funding/onchain.md"
                 }
               ]
@@ -243,51 +328,36 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 出金",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "出金" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "出金"
+        }
       ],
-      "hero": {
-        "eyebrow": "Crypto Withdrawal",
-        "title": "出金页收录 C2C 和卓锐证券",
-        "description": "收录常见的 C2C 出金方式和券商承接港币路径。",
-        "tag": "Withdrawal",
-        "panelTitle": "先把退出路径讲清楚",
-        "panelBody": "可继续扩展限额、到账时间和风控细节。",
-        "badges": ["C2C", "卓锐证券", "出金", "风控"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-withdrawal-tabs",
-          "eyebrow": "Withdrawal",
-          "title": "出金按方式展开",
-          "copy": "左侧先选出金，再切换 C2C 或卓锐证券，右侧直接看流程和注意事项。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "出金",
-            "note": "点击后展开出金方式"
-          },
           "groups": [
             {
               "id": "crypto-withdrawal-group",
               "kicker": "Methods",
               "label": "出金方式",
-              "description": "收录 C2C 和卓锐证券两条主线，分别对应法币成交和港币承接路径。",
-              "badges": ["C2C", "卓锐证券"],
               "banks": [
                 {
                   "id": "crypto-withdrawal-c2c",
-                  "tag": "Method 01",
                   "name": "C2C",
-                  "description": "把币卖给平台商家并收人民币或其他法币，是最常见的退出方式之一，但要特别注意资金安全和账户风控。",
                   "markdownPath": "content/crypto/withdrawal/c2c.md"
                 },
                 {
                   "id": "crypto-withdrawal-zr",
-                  "tag": "Method 02",
                   "name": "卓锐证券",
-                  "description": "卓锐证券具备虚拟资产能力，可作为加密货币转港币的候选路径。",
                   "markdownPath": "content/crypto/withdrawal/zr.md"
                 }
               ]
@@ -302,58 +372,41 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 消费",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "消费" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "消费"
+        }
       ],
-      "hero": {
-        "eyebrow": "Crypto Spending",
-        "title": "消费页收录 U 卡",
-        "description": "收录 Bitget、Bybit、SafePal 等 U 卡产品和消费路径。",
-        "tag": "Usage",
-        "panelTitle": "消费场景单独整理",
-        "panelBody": "与链上流转、出金逻辑分开查看会更清晰。",
-        "badges": ["U 卡", "支付", "消费", "订阅"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-spending-tabs",
-          "eyebrow": "Cards",
-          "title": "消费按 U 卡展开",
-          "copy": "左侧先选消费，再切换具体平台，右侧直接看底层发卡方和开通流程。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "消费",
-            "note": "点击后展开 U 卡标签"
-          },
           "groups": [
             {
               "id": "crypto-spending-group",
               "kicker": "Cards",
               "label": "U 卡",
-              "description": "收录 Bitget、Bybit、SafePal 三张常见加密货币消费卡，侧重底层发卡方、支持地区和开通路径。",
-              "badges": ["Bitget", "Bybit", "SafePal"],
               "banks": [
                 {
                   "id": "crypto-spending-bitget",
-                  "tag": "Card 01",
                   "name": "Bitget",
-                  "description": "Bitget 卡按产品线和地区不同，底层合作方会变化；开卡核心仍然是 KYC、选地区、完成申请、再绑卡消费。",
                   "markdownPath": "content/crypto/spending/bitget.md"
                 },
                 {
                   "id": "crypto-spending-bybit",
-                  "tag": "Card 02",
                   "name": "Bybit",
-                  "description": "Bybit Card 是较成熟的一条 U 卡线，底层发卡方按地区不同，主流卡组织以 Mastercard 为主。",
                   "markdownPath": "content/crypto/spending/bybit.md"
                 },
                 {
                   "id": "crypto-spending-safepal",
-                  "tag": "Card 03",
                   "name": "SafePal",
-                  "description": "SafePal 属于银行网关加联名卡路线，公开合作核心是 Fiat24，账户开通后再拿卡消费。",
                   "markdownPath": "content/crypto/spending/safepal.md"
                 }
               ]
@@ -368,51 +421,36 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 链上流转",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "链上流转" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "链上流转"
+        }
       ],
-      "hero": {
-        "eyebrow": "Onchain Flow",
-        "title": "链上流转从转账开始",
-        "description": "收录链上转账和跨链桥，重点看 gas、费用和常见风险。",
-        "tag": "Transfers",
-        "panelTitle": "先把链上转账讲清楚",
-        "panelBody": "可继续扩展跨平台流转和真实案例。",
-        "badges": ["转账", "Gas", "常见链", "费用"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-onchain-tabs",
-          "eyebrow": "Onchain",
-          "title": "链上流转按主题展开",
-          "copy": "左侧先选链上流转，再切换转账，右侧直接看 gas、费用和常见链。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "链上流转",
-            "note": "点击后展开链上主题"
-          },
           "groups": [
             {
               "id": "crypto-onchain-group",
               "kicker": "Flow",
               "label": "链上操作",
-              "description": "收录转账和跨链桥两条主线，侧重费用、网络和风险点。",
-              "badges": ["转账", "跨链桥"],
               "banks": [
                 {
                   "id": "crypto-onchain-transfer",
-                  "tag": "Flow 01",
                   "name": "转账",
-                  "description": "先讲清楚 gas 是什么、怎么支付，以及以太坊、TRON、Solana、BNB Chain 等常见网络的大致费用差异。",
                   "markdownPath": "content/crypto/onchain/transfer.md"
                 },
                 {
                   "id": "crypto-onchain-bridge",
-                  "tag": "Flow 02",
                   "name": "跨链桥",
-                  "description": "跨链桥用于把同一种资产从一条链转到另一条链，重点看桥费、两端 gas 和目标链支持情况。",
                   "markdownPath": "content/crypto/onchain/bridge.md"
                 }
               ]
@@ -427,58 +465,41 @@
       "sidebar": "offshore-crypto",
       "title": "加密货币 - 美股链上投资",
       "breadcrumb": [
-        { "label": "首页", "href": "/" },
-        { "label": "加密货币", "href": "/crypto" },
-        { "label": "美股链上投资" }
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "加密货币",
+          "href": "/crypto"
+        },
+        {
+          "label": "美股链上投资"
+        }
       ],
-      "hero": {
-        "eyebrow": "Onchain US Stocks",
-        "title": "美股链上投资按支持平台展开",
-        "description": "收录支持 tokenized stocks 的主流平台，以及优势和限制。",
-        "tag": "Tokenized Stocks",
-        "panelTitle": "先看平台，再看优劣势",
-        "panelBody": "重点是理解使用场景，以及和传统美股券商的差异。",
-        "badges": ["7x24", "流动性", "无股东权", "地区限制"]
-      },
       "sections": [
         {
           "kind": "tree-tabs",
           "anchor": "crypto-onchain-us-stocks-tabs",
-          "eyebrow": "Venues",
-          "title": "美股链上投资按平台展开",
-          "copy": "左侧先选美股链上投资，再切换具体平台，右侧直接看支持方式、优劣势和注意事项。",
-          "primary": {
-            "kicker": "Topic",
-            "label": "美股链上投资",
-            "note": "点击后展开支持平台"
-          },
           "groups": [
             {
               "id": "crypto-onchain-us-stocks-group",
               "kicker": "Platforms",
               "label": "支持平台",
-              "description": "收录 Kraken、Bybit、Gate 三个平台。共同点是都支持 tokenized stocks，使用方式和限制并不完全一样。",
-              "badges": ["Kraken", "Bybit", "Gate"],
               "banks": [
                 {
                   "id": "crypto-onchain-us-stocks-kraken",
-                  "tag": "Venue 01",
                   "name": "Kraken",
-                  "description": "Kraken 资料较完整，支持 xStocks，且已明确支持提到自托管钱包。",
                   "markdownPath": "content/crypto/onchain-us-stocks/kraken.md"
                 },
                 {
                   "id": "crypto-onchain-us-stocks-bybit",
-                  "tag": "Venue 02",
                   "name": "Bybit",
-                  "description": "Bybit 已把 xStocks 放进现货市场，适合在单一交易所里同时处理 crypto 和 tokenized equities。",
                   "markdownPath": "content/crypto/onchain-us-stocks/bybit.md"
                 },
                 {
                   "id": "crypto-onchain-us-stocks-gate",
-                  "tag": "Venue 03",
                   "name": "Gate",
-                  "description": "Gate 已上线独立的 tokenized stocks 分区，同时覆盖 xStocks 和 Ondo Stocks，产品形态更杂但选择更多。",
                   "markdownPath": "content/crypto/onchain-us-stocks/gate.md"
                 }
               ]
