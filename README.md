@@ -31,7 +31,7 @@ A multi-account portfolio ledger for stocks, options, cash, crypto and precious 
 - Username + password sign-up; every account sees only its own data
 - Sample data, JSON export / import, clear all
 
-**Handbook (Chinese)**
+**Handbook (Chinese only)**
 - 39 guides on Hong Kong / US / Singapore bank and brokerage accounts, funding and withdrawals, crypto on/off-ramps, crypto cards, on-chain transfers and SIM cards
 
 ## Architecture
@@ -47,7 +47,7 @@ Browser ──► Cloudflare Worker (src/worker.mjs) ──► D1 (SQLite)
 ```
 
 - **Pages** are EJS templates (`views/`) filled from JSON content (`data/`) and Markdown articles (`content/`), pre-rendered at build time by `scripts/build-static-site.mjs`. No server-side rendering at request time.
-- **English** is produced at build time from `i18n/en.json` (Chinese → English). The same dictionary is injected into the page so `portfolio-app.js` can translate runtime messages with `t()`. Handbook articles stay in Chinese.
+- **English** covers the portfolio tool only. It is produced at build time from `i18n/en.json` (Chinese → English), and the same dictionary is injected into the page so `portfolio-app.js` can translate runtime messages with `t()`. The handbook is written for Chinese readers and is always served in Chinese, without a language switch.
 - **Sub-path hosting:** the app is served under `/tools/investment-tracker` on aitrd.xyz. The Worker strips `BASE_PATH` from incoming requests and adds it back to links, redirects and API calls (`src/worker/lib/base-path.mjs`), so the code itself is written as if it lived at `/`.
 - **Security:** passwords are hashed with scrypt; session tokens are random and stored only as SHA-256 hashes; cookies are `HttpOnly` and `SameSite=Lax`.
 

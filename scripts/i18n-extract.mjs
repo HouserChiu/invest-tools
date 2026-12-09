@@ -1,5 +1,5 @@
 // Lists Chinese UI strings that have no English entry in i18n/en.json yet.
-// Sources: rendered pages (without Markdown article bodies), t("...") calls in
+// Sources: the portfolio pages (the handbook is Chinese-only), t("...") calls in
 // portfolio-app.js, and error messages the Worker API returns.
 // Usage: node scripts/i18n-extract.mjs [--prune]  -> writes i18n/missing.json;
 //        --prune also drops entries from i18n/en.json that nothing uses any more.
@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const ejs = require("ejs");
 const { getPageContent } = require("../lib/site-content.js");
 const { PAGE_ROUTES } = require("../lib/site-routes.js");
-const { CJK, loadDictionary, collectHtmlStrings } = require("../lib/i18n.js");
+const { CJK, isBilingualRoute, loadDictionary, collectHtmlStrings } = require("../lib/i18n.js");
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIEWS_DIR = path.join(ROOT_DIR, "views");
@@ -26,7 +26,7 @@ function withoutMarkdown(value) {
 }
 
 async function collectFromPages(into) {
-  for (const route of PAGE_ROUTES) {
+  for (const route of PAGE_ROUTES.filter(isBilingualRoute)) {
     const content = getPageContent(ROOT_DIR, route.key);
     const page = withoutMarkdown(content.page);
     const templatePath = path.join(VIEWS_DIR, `${page.template}.ejs`);

@@ -12,10 +12,12 @@
     <% }) %>
   </nav>
 
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="zh">中文</button>
-  </div>
+  <% if (typeof bilingual === "undefined" || bilingual) { %>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="zh">中文</button>
+    </div>
+  <% } %>
 
   <a class="account-chip" href="/account" data-site-root data-account-chip>登录</a>
 

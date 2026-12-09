@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const ejs = require("ejs");
 const { getPageContent } = require("../lib/site-content.js");
 const { PAGE_ROUTES } = require("../lib/site-routes.js");
-const { LANGS, loadDictionary, translateHtml } = require("../lib/i18n.js");
+const { LANGS, isBilingualRoute, loadDictionary, translateHtml } = require("../lib/i18n.js");
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,7 +82,8 @@ async function renderRoute(route, dictionary) {
   for (const lang of LANGS) {
     const outputPath = resolveOutputPath(route.path, lang);
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
-    await fs.writeFile(outputPath, localize(html, lang, dictionary), "utf8");
+    const outputLang = isBilingualRoute(route) ? lang : "zh";
+    await fs.writeFile(outputPath, localize(html, outputLang, dictionary), "utf8");
   }
 }
 
