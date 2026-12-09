@@ -1,52 +1,39 @@
-# Bybit 上的美股链上投资
+# 在 Bybit 交易代币化美股（xStocks）
 
-## 先看结论
+代币化股票是用区块链代币来跟踪一只股票或 ETF 的价格。以 xStocks 为例，由发行方（Backed）持有对应的正股，再发行同等数量的代币；你买到的代币和正股价格挂钩，可以像其他加密货币一样交易和转账。
 
-Bybit 已经把 `xStocks` 接进现货市场。
+要先弄清楚：你持有的是发行方发行的代币，不是登记在你名下的股票。你的权益依赖发行方的托管和赎回安排，通常没有投票权这类股东权利。
 
-官方 FAQ 的核心口径是：
+## Bybit 上的 xStocks
 
-- Bybit 与 Backed 合作
-- `xStocks` 直接在 Bybit Spot 市场交易
-- 属于代币化股票和 ETF
-- 支持 `24/7` 交易
+Bybit 官方 FAQ 写明：Bybit 和 Backed 合作，把 xStocks 直接放进了现货市场，品种包括代币化的股票和 ETF，支持 7×24 小时交易。
 
-## 怎么交易
+## 怎么买
 
-1. 注册 Bybit 账户
-2. 完成身份验证
-3. 确认所在地区是否支持
-4. 进入现货市场查找 `xStocks`
-5. 使用稳定币或平台支持的资产进行交易
+1. 注册 Bybit 账户，完成身份验证。
+2. 确认你所在的地区可以交易 xStocks。代币化股票受地区限制，以 Bybit 的说明为准。
+3. 进入现货市场，搜索 xStocks 或具体股票的代码。
+4. 用 USDT 等平台支持的资产下单。
 
-## 优势
+## 好处
 
-- **7x24 小时交易**
-- **直接挂在现货市场里**
-  不需要单独再开传统证券账户
-- **适合和 crypto 资产一起管理**
-- **进入门槛低于传统海外券商**
+- 7×24 小时可以交易，美股休市时也能买卖。
+- 就在 Bybit 的现货市场里，不需要另外开证券账户。
+- 和加密资产放在同一个账户里管理，用 USDT 直接买，资金调度很方便。
+- 比开一个传统海外券商的门槛低很多。
 
-## 劣势
+## 代价
 
-- **流动性仍偏低**
-  尤其和正股、主流 ETF 的传统市场相比差距明显
-- **不是传统股票账户**
-- **股东权利有限或没有**
-  这一点是 tokenized stocks 的共同特征
-- **地区可用性要看平台限制**
-- **价格在非美股常规交易时段更容易出现溢价或折价**
-  这是基于 24/7 交易与底层正股并非 24/7 交易做出的判断
+- 流动性比正股差得多。买卖价差大，大额下单容易滑点。
+- 美股常规交易时段以外，正股不交易，代币价格更容易偏离正股，出现溢价或折价。
+- 没有股东权利，持有的也不是你名下的股票。
+- 地区可用性受平台限制，规则可能变化。
 
-## 适用场景
+## 适合谁
 
-- 已经在 Bybit 里做 crypto 交易
-- 想顺手配置一部分链上美股敞口
-- 更在意交易便利，而不是完整券商权利
+已经在 Bybit 做加密货币交易、想顺手配置一小部分美股敞口、更看重交易便利而不是完整股东权利的人。如果打算长期持有较大金额的美股，传统券商依然是更稳妥的选择（见"股票 → 券商开户"）。
 
 ## 官方来源
 
-- Bybit FAQ：xStocks on Bybit  
-  [https://www.bybit.com/en/help-center/article/FAQ-xStocks-on-Bybit](https://www.bybit.com/en/help-center/article/FAQ-xStocks-on-Bybit)
-- xStocks 官网  
-  [https://xstocks.com/](https://xstocks.com/)
+- Bybit FAQ：xStocks on Bybit：[https://www.bybit.com/en/help-center/article/FAQ-xStocks-on-Bybit](https://www.bybit.com/en/help-center/article/FAQ-xStocks-on-Bybit)
+- xStocks 官网：[https://xstocks.com/](https://xstocks.com/)

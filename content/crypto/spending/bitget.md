@@ -1,61 +1,39 @@
-# Bitget U 卡开通流程
+# Bitget 加密货币卡
 
-## 先看结论
+加密货币卡（大家常说的"U 卡"）是一张普通的 Visa 或 Mastercard 借记卡，只不过消费时扣的是你账户里的加密货币，比如 USDT，由发卡方在刷卡那一刻换成法币付给商户。对商户来说，它和一张普通的境外卡没有区别，能用来订阅、在 App Store 付款、日常刷卡。
 
-Bitget 这部分要先分清产品。
+Bitget 体系里有两张不同的卡，先分清楚：
 
-常见的有两类：
+- Bitget Card：交易所的卡。亚太版的官方公告写明，和 Visa 以及 DCS Card Centre（DeCard）合作发行。
+- Bitget Wallet Card：Bitget Wallet（钱包）的卡。官方页面写明走的是 Mastercard。
 
-- `Bitget Card`
-- `Bitget Wallet Card`
+所以底层发卡方不是某一家银行，而是"卡组织 + 合作发卡机构"，并且会随产品和地区变化。
 
-底层合作方不是单一银行，按产品和地区会变化。
+## 开通步骤
 
-官方资料里较明确的口径包括：
+1. 注册 Bitget 或 Bitget Wallet 账户，完成身份验证。
+2. 进入 `Card` 页面，看你所在的地区是否可以申请。
+3. 选择虚拟卡或实体卡，提交开卡申请。
+4. 审核通过后激活卡片。
+5. 把加密货币划转到卡片可消费的账户里。
+6. 把卡绑定到 Apple Pay、Google Pay 或线上商户，开始使用。
 
-- 亚太版 `Bitget Card` 公告写明与 **Visa** 和 **DCS Card Centre / DeCard** 合作
-- `Bitget Wallet Card` 官方页写明是 **Mastercard** 方案
+## 开卡前要确认的事
 
-## 开通流程
+- 你所在的国家或地区能不能申请，能申请哪种卡。不同地区开放的卡类型不同。
+- 虚拟卡和实体卡的开卡费、年费、配送范围。
+- 是否需要更高等级的身份验证。
+- 消费时的换汇费、跨境手续费，以及单笔和每月的消费限额。
 
-1. 先注册 Bitget 或 Bitget Wallet 账户
-2. 完成身份验证
-3. 进入 `Card` 页面查看自己所在地区是否可申请
-4. 选择虚拟卡或实体卡
-5. 提交开卡申请
-6. 审核通过后完成卡片激活
-7. 把加密货币资产划转到卡片可消费账户
-8. 绑定到线上支付场景开始消费
+这些在不同地区、不同时期都可能变化，以开卡页面显示的为准。
 
-## 底层发卡方
+## 使用提醒
 
-更准确的理解是：
-
-- **卡组织 + 合作发卡方**
-
-而不是单纯写成某一家银行。
-
-官方页面能确认的是：
-
-- 亚太版 `Bitget Card` 走 **Visa** 网络，并和 **DeCard** 合作
-- `Bitget Wallet Card` 走 **Mastercard** 网络
-
-## 使用时要注意什么
-
-- 先看自己所在地区是否支持
-- 不同国家和地区，能申请的卡类型可能不同
-- 虚拟卡和实体卡的开通路径、费用、配送范围可能不同
-- 有些卡线需要先完成更高等级身份验证
-
-## 适用场景
-
-- 想把交易所或钱包里的加密货币直接用于日常线上消费
-- 想绑定订阅、App Store、日常刷卡场景
-- 想在 Bitget 体系里把交易、持币和消费放在一起
+- 每次刷卡，都相当于把加密货币卖成法币，币价波动会影响你实际花了多少。
+- 卡里只放近期要花的钱，不要把大额资产长期放在卡账户里。
+- 绑定订阅或商户失败的话，排查方法和普通境外卡一样，见"股票 → 消费 → 银行卡绑定消费"一篇。
 
 ## 官方来源
 
-- Bitget Card 亚太版公告  
-  [https://www.bitget.com/support/articles/12560603803611](https://www.bitget.com/support/articles/12560603803611)
-- Bitget Wallet Card 页面  
-  [https://web3.bitget.com/en/card](https://web3.bitget.com/en/card)
+- Bitget Card 亚太版公告：[https://www.bitget.com/support/articles/12560603803611](https://www.bitget.com/support/articles/12560603803611)
+- Bitget Wallet Card：[https://web3.bitget.com/en/card](https://web3.bitget.com/en/card)

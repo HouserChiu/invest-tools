@@ -1,61 +1,37 @@
-# SafePal U 卡开通流程
+# SafePal × Fiat24：钱包里的银行账户和卡
 
-## 先看结论
+SafePal 的消费方案和交易所的 U 卡不一样。交易所卡是"交易所账户 + 一张消费卡"，SafePal 走的是另一条路：在 SafePal App 里开一个 Fiat24 的银行账户，再申请联名的借记卡。
 
-SafePal 和普通交易所卡不太一样。
+SafePal 官方页面写明：可以在 SafePal App 里开 Fiat24 账户，拿到一个瑞士 IBAN（国际银行账号），并申请一张 Mastercard 借记卡。也就是说，你得到的不只是一张卡，还有一个能收付款的瑞士银行账号。SafePal 只是入口，账户和卡的具体规则由 Fiat24 决定。
 
-公开资料显示，这一套产品更像：
+## 开通步骤
 
-- `SafePal App`
-- `Fiat24` 银行账户
-- `SafePal x Fiat24` 联名卡
+1. 下载 SafePal App（只从官网下载）。
+2. 进入 `Banking Gateway` 或 Fiat24 相关入口。
+3. 按提示开通 Fiat24 账户，完成身份验证。
+4. 拿到账户信息和瑞士 IBAN。
+5. 申请 SafePal × Fiat24 联名卡。
+6. 开卡成功后，把资产转入可消费的账户。
+7. 绑定线上支付，或用实体卡线下消费。
 
-底层合作里最关键的一层，是 **Fiat24**。
+注意顺序：要先开好 Fiat24 银行账户，才能申请卡。
 
-SafePal 官方页写明：
+## 开通前要确认的事
 
-- 可以在 SafePal App 内开 `Fiat24` 账户
-- 可拿到 **Swiss IBAN**
-- 可申请 **Mastercard debit card**
+- 你所在的国家或地区是否支持开 Fiat24 账户。
+- 有没有实体卡、虚拟卡，各自的费用是多少。
+- 支持哪些币种，加密货币和法币之间怎么转换，费用多少。
 
-## 开通流程
+这些以 Fiat24 和 SafePal 的最新页面为准。
 
-1. 下载 SafePal App
-2. 进入 `Banking Gateway` 或 `Fiat24` 相关入口
-3. 按提示开通 Fiat24 银行账户
-4. 完成所需身份验证
-5. 获取账户和 Swiss IBAN
-6. 继续申请联名卡
-7. 开卡成功后，把资产转入可消费账户
-8. 绑定线上支付或线下消费场景
+## 它适合谁
 
-## 底层结构
+SafePal 本身是去中心化钱包，私钥你自己保管；Fiat24 账户则是需要身份验证的金融账户。适合已经在用 SafePal、希望在钱包里直接接上银行账户和借记卡，把链上资产和日常消费衔接起来的人。
 
-更准确的理解是：
-
-- **SafePal 前端入口**
-- **Fiat24 银行账户与银行卡**
-
-所以这里的核心不是单纯某张交易所卡，而是银行账户加借记卡的组合。
-
-## 使用时要注意什么
-
-- 先确认所在地区是否支持
-- SafePal 本身是入口，具体银行账户和卡服务规则以 Fiat24 为准
-- 开卡前要先完成银行账户开通
-- 实体卡、虚拟卡、支持币种和费用要看最新页面
-
-## 适用场景
-
-- 想在钱包体系里直接接上银行卡消费
-- 想同时拿到银行账户和卡
-- 想把链上资产和日常消费衔接起来
+如果只是想要一张能刷的卡，交易所的 U 卡（Bitget、Bybit）流程更短；如果你还需要一个能收付款的欧洲银行账号，SafePal × Fiat24 这一套更完整。
 
 ## 官方来源
 
-- SafePal Banking Gateway  
-  [https://www.safepal.com/en/bankinggateway](https://www.safepal.com/en/bankinggateway)
-- SafePal Blog：Fiat24 集成  
-  [https://www.safepal.com/blog/safepal-fiat24](https://www.safepal.com/blog/safepal-fiat24)
-- Fiat24 官方网站  
-  [https://fiat24.com/](https://fiat24.com/)
+- SafePal Banking Gateway：[https://www.safepal.com/en/bankinggateway](https://www.safepal.com/en/bankinggateway)
+- SafePal Blog：Fiat24 集成：[https://www.safepal.com/blog/safepal-fiat24](https://www.safepal.com/blog/safepal-fiat24)
+- Fiat24 官网：[https://fiat24.com/](https://fiat24.com/)
