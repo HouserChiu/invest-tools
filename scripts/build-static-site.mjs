@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const ejs = require("ejs");
 const { getPageContent } = require("../lib/site-content.js");
 const { PAGE_ROUTES } = require("../lib/site-routes.js");
+const { LANGS, loadDictionary, translateHtml } = require("../lib/i18n.js");
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,6 +22,7 @@ const STATIC_FILES = [
   "portfolio-bridge.css",
   "portfolio-legacy.css",
   "theme.css",
+  "lang.js",
 ];
 
 async function ensureCleanDir(targetDir) {
@@ -39,15 +41,21 @@ async function copyStaticAssets() {
   );
 }
 
-function resolveOutputPath(routePath) {
-  if (routePath === "/") {
-    return path.join(DIST_DIR, "index.html");
-  }
-
-  return path.join(DIST_DIR, routePath.slice(1), "index.html");
+// Each language gets its own tree (dist/en, dist/zh); the Worker picks one per
+// request from the "lang" cookie.
+function resolveOutputPath(routePath, lang) {
+  return path.join(DIST_DIR, lang, routePath.slice(1), "index.html");
 }
 
-async function renderRoute(route) {
+function localize(html, lang, dictionary) {
+  const localized = lang === "zh" ? html : translateHtml(html, dictionary);
+  const runtimeStrings = lang === "zh" ? "{}" : JSON.stringify(dictionary).replace(/</g, "\\u003c");
+  return localized
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang === "zh" ? "zh-CN" : "en"}" data-lang="${lang}"`)
+    .replace("<head>", `<head>\n    <script>window.__I18N__ = ${runtimeStrings};</script>`);
+}
+
+async function renderRoute(route, dictionary) {
   const content = getPageContent(ROOT_DIR, route.key);
 
   if (!content) {
@@ -70,15 +78,18 @@ async function renderRoute(route) {
     }
   );
 
-  const outputPath = resolveOutputPath(route.path);
-  await fs.mkdir(path.dirname(outputPath), { recursive: true });
-  await fs.writeFile(outputPath, html, "utf8");
+  for (const lang of LANGS) {
+    const outputPath = resolveOutputPath(route.path, lang);
+    await fs.mkdir(path.dirname(outputPath), { recursive: true });
+    await fs.writeFile(outputPath, localize(html, lang, dictionary), "utf8");
+  }
 }
 
 async function writeManifest() {
   const manifest = {
     generatedAt: new Date().toISOString(),
     routes: PAGE_ROUTES.map((route) => route.path),
+    langs: LANGS,
     assets: STATIC_FILES,
   };
 
@@ -93,8 +104,9 @@ async function build() {
   await ensureCleanDir(DIST_DIR);
   await copyStaticAssets();
 
+  const dictionary = loadDictionary(ROOT_DIR);
   for (const route of PAGE_ROUTES) {
-    await renderRoute(route);
+    await renderRoute(route, dictionary);
   }
 
   await writeManifest();

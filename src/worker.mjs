@@ -20,6 +20,7 @@ import {
 import {
   handleCreateHoldingApi,
   handleDeleteHoldingApi,
+  handleImportHoldingsApi,
   handleUpdateHoldingApi,
 } from "./worker/routes/holdings-write-api.mjs";
 import {
@@ -31,18 +32,6 @@ import {
   handleRevertTransactionApi,
 } from "./worker/routes/ledger-write-api.mjs";
 import { handlePriceLookupApi, handleRefreshPricesApi } from "./worker/routes/prices-api.mjs";
-
-function buildIndexFallbackUrl(url) {
-  if (url.pathname === "/") {
-    return new URL("/index.html", url);
-  }
-
-  if (url.pathname.endsWith("/")) {
-    return new URL(`${url.pathname}index.html`, url);
-  }
-
-  return new URL(`${url.pathname}/index.html`, url);
-}
 
 function getPublicConfig(env) {
   const publicHost = env.PUBLIC_HOST || "";
@@ -58,20 +47,38 @@ function getPublicConfig(env) {
   };
 }
 
-async function serveStatic(request, env) {
-  let response = await env.ASSETS.fetch(request);
-  if (response.status !== 404) {
-    return response;
-  }
+const LANGS = ["en", "zh"];
+const DEFAULT_LANG = "en";
 
+// ?lang= wins (and is remembered), then the "lang" cookie shared with the
+// rest of aitrd.xyz, then English.
+function pickLang(request, url) {
+  const queryLang = url.searchParams.get("lang");
+  if (LANGS.includes(queryLang)) return { lang: queryLang, fromQuery: true };
+
+  const cookieLang = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)lang=(en|zh)(?:;|$)/)?.[1];
+  return { lang: cookieLang || DEFAULT_LANG, fromQuery: false };
+}
+
+async function serveStatic(request, env) {
   const url = new URL(request.url);
   const looksLikeFile = /\.[a-z0-9]+$/i.test(url.pathname);
   if (looksLikeFile) {
-    return response;
+    return env.ASSETS.fetch(request);
   }
 
-  const fallbackUrl = buildIndexFallbackUrl(url);
-  return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
+  // Pages are built per language into /en/... and /zh/...
+  const { lang, fromQuery } = pickLang(request, url);
+  const pagePath = url.pathname.endsWith("/") ? `${url.pathname}index.html` : `${url.pathname}/index.html`;
+  const response = await env.ASSETS.fetch(new Request(new URL(`/${lang}${pagePath}`, url), request));
+
+  const headers = new Headers(response.headers);
+  headers.set("Content-Language", lang === "zh" ? "zh-CN" : "en");
+  headers.append("Vary", "Cookie");
+  if (fromQuery) {
+    headers.append("Set-Cookie", `lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax`);
+  }
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 async function proxyLegacyApi(request, env) {
@@ -160,6 +167,10 @@ async function route(request, env) {
 
   if (url.pathname === "/api/holdings" && request.method === "POST") {
     return handleCreateHoldingApi(request, env, { fallback: createLegacyFallback(request, env) });
+  }
+
+  if (url.pathname === "/api/holdings/import" && request.method === "POST") {
+    return handleImportHoldingsApi(request, env, { fallback: createLegacyFallback(request, env) });
   }
 
   if (holdingMatch && request.method === "PUT") {

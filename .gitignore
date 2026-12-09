@@ -11,3 +11,4 @@ dist/
 
 # Database exports contain real user data — never commit them
 cloudflare/d1/seed*.sql
+i18n/missing.json

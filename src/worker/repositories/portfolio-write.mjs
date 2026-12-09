@@ -1374,7 +1374,10 @@ async function deliverUnderlyingStockForOptionSettlement(env, userId, optionHold
   };
 }
 
-export async function createHolding(env, userId, rawPayload) {
+// adjustCash: a manual "add holding" pays for the position out of the
+// platform's cash; an import is a snapshot of what is already held, so it
+// must not move cash.
+export async function createHolding(env, userId, rawPayload, { adjustCash = true } = {}) {
   const holding = normalizeHolding(rawPayload);
 
   return withTransaction(env, async () => {
@@ -1464,7 +1467,7 @@ export async function createHolding(env, userId, rawPayload) {
           ? openingTradeAmount
           : -openingTradeAmount;
 
-    if (cashDeltaAmount !== 0) {
+    if (adjustCash && cashDeltaAmount !== 0) {
       const cashContext = await resolveCashContext(env, userId, {
         platform: enrichedHolding.platform,
         currency: enrichedHolding.currency,

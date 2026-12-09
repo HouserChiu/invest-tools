@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/portfolio-legacy.css?v=20260425-option-settlement" />
     <link rel="stylesheet" href="/portfolio-bridge.css?v=20260427-holding-actions-menu" />
     <link rel="stylesheet" href="/theme.css?v=20261209" />
+    <script src="/lang.js?v=20261209" defer></script>
   </head>
   <body class="portfolio-page" data-page="<%= page.pageKey %>">
     <% const isTransactionsPage = page.pageKey === "portfolio-transactions"; %>
@@ -84,7 +85,7 @@
               <div class="status-block">
                 <span class="status-chip">美元总账</span>
                 <span class="status-chip">T-1 行情</span>
-                <span class="status-chip">Yahoo 代理</span>
+                <span class="status-chip">Yahoo Finance</span>
               </div>
               <div class="legacy-actions is-hidden" aria-hidden="true">
                 <button id="refresh-prices-btn" class="ghost-button">刷新行情</button>
@@ -94,7 +95,7 @@
                 <label class="import-label ghost-button" for="import-file">导入 JSON</label>
                 <input id="import-file" type="file" accept="application/json" hidden />
               </div>
-              <p id="sync-status" class="sync-status">页面刷新时会优先从 MySQL 缓存同步股票、期权、加密货币和贵金属 / 外汇的 T-1 价格，未命中时再请求本地 Yahoo 代理服务。</p>
+              <p id="sync-status" class="sync-status">页面刷新时会先从数据库缓存同步股票、期权、加密货币和贵金属 / 外汇的 T-1 价格，未命中时再从 Yahoo Finance 获取。</p>
             </section>
           </header>
 
@@ -773,7 +774,7 @@
               <p class="form-hint">
                 当前按美元做总账汇总。`汇率到基准币` 请填写到美元的汇率，比如美股和 USDT 资产通常填 `1`，港币资产可填 `HKD/USD`，韩股可填 `KRW/USD`；期权按每张合约的报价和乘数计算，现金只需要填金额和汇率。
               </p>
-              <p id="price-lookup-status" class="sync-status">填好代码、市场和币种后，系统会先查数据库缓存，未命中时再请求 Yahoo Finance 代理服务，包括 XAUUSD / XAGUSD 这类贵金属映射。</p>
+              <p id="price-lookup-status" class="sync-status">填好代码、市场和币种后，系统会先查数据库缓存，未命中时再从 Yahoo Finance 获取，包括 XAUUSD / XAGUSD 这类贵金属映射。</p>
               <p id="price-lookup-source" class="sync-status is-hidden"></p>
 
               <div class="form-actions">
@@ -1027,6 +1028,6 @@
       </main>
     </div>
 
-    <script src="/portfolio-app.js?v=20260511-krw-fx-fix"></script>
+    <script src="/portfolio-app.js?v=20261209-i18n"></script>
   </body>
 </html>

@@ -1,3 +1,14 @@
+// UI strings are written in Chinese and looked up in window.__I18N__, which the
+// English build injects (see scripts/build-static-site.mjs). {name} placeholders
+// are filled from vars.
+const I18N = window.__I18N__ || {};
+
+function t(text, vars) {
+  const template = I18N[text] ?? text;
+  if (!vars) return template;
+  return template.replace(/\{(\w+)\}/g, (match, key) => (key in vars ? String(vars[key]) : match));
+}
+
 function generateUuid() {
   if (globalThis.crypto?.randomUUID) {
     return globalThis.crypto.randomUUID();
@@ -33,7 +44,7 @@ const sampleHoldings = [
     currentPrice: 198.2,
     fxRate: 1,
     targetAllocation: 18,
-    notes: "核心持仓",
+    notes: t("核心持仓"),
   },
   {
     id: generateUuid(),
@@ -48,7 +59,7 @@ const sampleHoldings = [
     currentPrice: 930,
     fxRate: 1,
     targetAllocation: 14,
-    notes: "成长仓",
+    notes: t("成长仓"),
   },
   {
     id: generateUuid(),
@@ -63,7 +74,7 @@ const sampleHoldings = [
     currentPrice: 75600,
     fxRate: 0.00073,
     targetAllocation: 8,
-    notes: "韩股",
+    notes: t("韩股"),
   },
   {
     id: generateUuid(),
@@ -84,7 +95,7 @@ const sampleHoldings = [
     currentPrice: 11.2,
     fxRate: 1,
     targetAllocation: 5,
-    notes: "买入看涨",
+    notes: t("买入看涨"),
   },
   {
     id: generateUuid(),
@@ -105,7 +116,7 @@ const sampleHoldings = [
     currentPrice: 4.1,
     fxRate: 1,
     targetAllocation: 3,
-    notes: "卖出看跌",
+    notes: t("卖出看跌"),
   },
   {
     id: generateUuid(),
@@ -120,7 +131,7 @@ const sampleHoldings = [
     currentPrice: 1,
     fxRate: 1,
     targetAllocation: 10,
-    notes: "待投资现金",
+    notes: t("待投资现金"),
   },
   {
     id: generateUuid(),
@@ -135,7 +146,7 @@ const sampleHoldings = [
     currentPrice: 67180,
     fxRate: 1,
     targetAllocation: 30,
-    notes: "现货",
+    notes: t("现货"),
   },
   {
     id: generateUuid(),
@@ -150,7 +161,7 @@ const sampleHoldings = [
     currentPrice: 3188,
     fxRate: 1,
     targetAllocation: 12,
-    notes: "现货",
+    notes: t("现货"),
   },
   {
     id: generateUuid(),
@@ -165,7 +176,7 @@ const sampleHoldings = [
     currentPrice: 3380,
     fxRate: 1,
     targetAllocation: 4,
-    notes: "贵金属",
+    notes: t("贵金属"),
   },
 ];
 
@@ -550,32 +561,32 @@ function refreshFloatingHoldingsHeader() {
 
 function getAssetTypeLabel(value) {
   return value === "stock"
-    ? "股票"
+    ? t("股票")
     : value === "option"
-      ? "期权"
+      ? t("期权")
       : value === "cash"
-        ? "现金"
+        ? t("现金")
         : value === "macro"
-          ? "贵金属 / 外汇"
-          : "加密货币";
+          ? t("贵金属 / 外汇")
+          : t("加密货币");
 }
 
 function getSyncBadge(holding) {
   if (holding.status === "CLOSED") {
-    return `<span class="chip">已清仓</span>`;
+    return `<span class="chip">${t("已清仓")}</span>`;
   }
 
   if (holding.lastPriceSyncStatus === "synced" && holding.lastPriceSyncDate) {
-    return `<span class="chip chip-sync-success">已同步 ${holding.lastPriceSyncDate}</span>`;
+    return `<span class="chip chip-sync-success">${t("已同步 {date}", { date: holding.lastPriceSyncDate })}</span>`;
   }
 
   if (holding.lastPriceSyncStatus === "failed") {
     const detail = holding.lastPriceSyncError ? ` title="${String(holding.lastPriceSyncError).replace(/"/g, "&quot;")}"` : "";
-    return `<span class="chip chip-sync-warning"${detail}>等待重试</span>`;
+    return `<span class="chip chip-sync-warning"${detail}>${t("等待重试")}</span>`;
   }
 
   if (holding.assetType === "option") {
-    return `<span class="chip">待同步</span>`;
+    return `<span class="chip">${t("待同步")}</span>`;
   }
 
   return "";
@@ -689,13 +700,13 @@ function updateSummaryCards(summary) {
   pnlNode.className = `metric-value ${summary.holdingPnl >= 0 ? "gain" : "loss"}`;
 
   const pnlRate = summary.holdingCost > 0 ? (summary.holdingPnl / summary.holdingCost) * 100 : 0;
-  document.querySelector("#total-pnl-rate").textContent = `持仓收益率 ${formatPercent(pnlRate)}`;
+  document.querySelector("#total-pnl-rate").textContent = t("持仓收益率 {rate}", { rate: formatPercent(pnlRate) });
 }
 
 function renderAllocationList(container, items, labelMap, totalMarketValue) {
   if (!items.length) {
     container.classList.add("empty-state");
-    container.innerHTML = "暂无数据";
+    container.innerHTML = t("暂无数据");
     return;
   }
 
@@ -706,7 +717,7 @@ function renderAllocationList(container, items, labelMap, totalMarketValue) {
     const ratio = totalMarketValue !== 0 ? (value / totalMarketValue) * 100 : 0;
     const fragment = allocationTemplate.content.cloneNode(true);
     fragment.querySelector(".stack-title").textContent = labelMap[key] || key;
-    fragment.querySelector(".stack-caption").textContent = `占比 ${ratio.toFixed(2)}%`;
+    fragment.querySelector(".stack-caption").textContent = t("占比 {ratio}%", { ratio: ratio.toFixed(2) });
     fragment.querySelector(".stack-value").textContent = formatMoney(value);
     container.appendChild(fragment);
   });
@@ -720,7 +731,7 @@ function renderRingChart(container, items, labelMap, totalMarketValue) {
   if (!container) return;
   if (!items.length || !totalMarketValue) {
     container.className = "mini-chart empty-state";
-    container.textContent = "暂无图表数据";
+    container.textContent = t("暂无图表数据");
     return;
   }
 
@@ -767,7 +778,7 @@ function renderRingChart(container, items, labelMap, totalMarketValue) {
             `
           )
           .join("")}
-        <text x="90" y="84" text-anchor="middle" font-size="12" fill="#566274">总市值</text>
+        <text x="90" y="84" text-anchor="middle" font-size="12" fill="#566274">${t("总市值")}</text>
         <text x="90" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#131b2e">${formatMoney(totalMarketValue)}</text>
       </svg>
       <div class="ring-chart-legend">
@@ -778,7 +789,7 @@ function renderRingChart(container, items, labelMap, totalMarketValue) {
                 <span class="ring-legend-dot" style="background:${slice.color}"></span>
                 <div class="ring-legend-label">
                   <strong>${escapeHtml(labelMap[slice.key] || slice.key)}</strong>
-                  <span>占比 ${(slice.ratio * 100).toFixed(2)}%</span>
+                  <span>${t("占比 {ratio}%", { ratio: (slice.ratio * 100).toFixed(2) })}</span>
                 </div>
                 <strong class="ring-legend-value">${formatMoney(slice.value)}</strong>
               </article>
@@ -793,7 +804,7 @@ function renderRingChart(container, items, labelMap, totalMarketValue) {
 function renderGapList(gaps) {
   if (!gaps.length) {
     allocationGap.classList.add("empty-state");
-    allocationGap.innerHTML = "录入目标仓位后，这里会显示实际仓位和目标之间的差值。";
+    allocationGap.innerHTML = t("录入目标仓位后，这里会显示实际仓位和目标之间的差值。");
     return;
   }
 
@@ -803,11 +814,11 @@ function renderGapList(gaps) {
   gaps.slice(0, 6).forEach((item) => {
     const article = document.createElement("article");
     article.className = "gap-item";
-    const direction = item.gap >= 0 ? "超配" : "低配";
+    const direction = item.gap >= 0 ? t("超配") : t("低配");
     article.innerHTML = `
       <div>
         <strong class="stack-title">${item.label}</strong>
-        <span class="stack-caption">目标 ${item.targetAllocation.toFixed(2)}% / 实际 ${item.actualAllocation.toFixed(2)}%</span>
+        <span class="stack-caption">${t("目标 {target}% / 实际 {actual}%", { target: item.targetAllocation.toFixed(2), actual: item.actualAllocation.toFixed(2) })}</span>
       </div>
       <strong class="gap-value ${item.gap >= 0 ? "gain" : "loss"}">${direction} ${formatPercent(item.gap)}</strong>
     `;
@@ -824,7 +835,7 @@ function renderRealizedPnlChart() {
 
   if (!rows.length) {
     realizedPnlChart.className = "mini-chart empty-state";
-    realizedPnlChart.textContent = "还没有已实现盈亏图表数据。";
+    realizedPnlChart.textContent = t("还没有已实现盈亏图表数据。");
     return;
   }
 
@@ -870,44 +881,44 @@ function getFilteredHoldings(source = getActiveHoldings()) {
 function renderFilterGroup(container, values, selectedValue, formatter = (value) => value) {
   if (!container) return;
   const sortedValues = [...new Set(values)].filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), "zh-CN"));
-  container.innerHTML = `<option value="">全部</option>${sortedValues
+  container.innerHTML = `<option value="">${t("全部")}</option>${sortedValues
     .map((value) => `<option value="${value}" ${selectedValue === value ? "selected" : ""}>${formatter(value)}</option>`)
     .join("")}`;
 }
 
 function getTransactionTypeLabel(value) {
   return value === "OPENING_BALANCE"
-    ? "初始持仓"
+    ? t("初始持仓")
     : value === "SNAPSHOT_ADJUSTMENT"
-      ? "快照调整"
+      ? t("快照调整")
       : value === "ADD_POSITION"
-        ? "加仓"
+        ? t("加仓")
         : value === "REDUCE_POSITION"
-          ? "减仓"
+          ? t("减仓")
           : value === "CLOSE_POSITION"
-            ? "清仓"
+            ? t("清仓")
             : value === "OPTION_EXERCISE"
-              ? "期权行权"
+              ? t("期权行权")
             : value === "OPTION_ASSIGNMENT"
-                ? "期权指派"
+                ? t("期权指派")
                 : value === "OPTION_EXPIRE"
-                  ? "到期作废"
+                  ? t("到期作废")
                 : value === "OPTION_STOCK_IN"
-                  ? "交割入股"
+                  ? t("交割入股")
                 : value === "OPTION_STOCK_OUT"
-                  ? "交割卖股"
+                  ? t("交割卖股")
                   : value === "CASH_INFLOW"
-                    ? "现金流入"
+                    ? t("现金流入")
                     : value === "CASH_OUTFLOW"
-                      ? "现金流出"
+                      ? t("现金流出")
                       : value === "TRANSFER_OUT"
-                        ? "转出"
+                        ? t("转出")
                         : value === "TRANSFER_IN"
-                          ? "转入"
+                          ? t("转入")
                           : value === "FX_EXCHANGE_OUT"
-                            ? "换出"
+                            ? t("换出")
                             : value === "FX_EXCHANGE_IN"
-                              ? "换入"
+                              ? t("换入")
                               : value;
 }
 
@@ -1004,7 +1015,7 @@ function renderTable(summary) {
   if (!filteredHoldings.length) {
     holdingsTableBody.innerHTML = `
       <tr>
-        <td colspan="9" class="empty-row">当前没有持仓，已平仓记录可以去“历史已清仓”里查看。</td>
+        <td colspan="9" class="empty-row">${t("当前没有持仓，已平仓记录可以去“历史已清仓”里查看。")}</td>
       </tr>
     `;
     return;
@@ -1038,29 +1049,29 @@ function renderTable(summary) {
               <span class="muted">${holding.name}</span>
               <div class="chip-row">
                 <span class="chip">${getAssetTypeLabel(holding.assetType)}</span>
-                ${holding.assetType === "cash" && Number(holding.quantity || 0) < 0 ? `<span class="chip chip-sync-warning">负现金</span>` : ""}
-                ${holding.assetType === "option" ? `<span class="chip">${holding.positionSide === "short" ? "卖方" : "买方"}</span>` : ""}
+                ${holding.assetType === "cash" && Number(holding.quantity || 0) < 0 ? `<span class="chip chip-sync-warning">${t("负现金")}</span>` : ""}
+                ${holding.assetType === "option" ? `<span class="chip">${holding.positionSide === "short" ? t("卖方") : t("买方")}</span>` : ""}
                 ${holding.assetType === "option" ? `<span class="chip">${(holding.optionType || "call").toUpperCase()} ${holding.strikePrice || "-"}</span>` : ""}
                 ${holding.assetType === "option" && holding.expiryDate ? `<span class="chip">${holding.expiryDate}</span>` : ""}
                 ${getSyncBadge(holding)}
                 ${holding.notes ? `<span class="chip">${holding.notes}</span>` : ""}
               </div>
-              ${holding.assetType === "option" && holding.underlying ? `<span class="muted">标的 ${holding.underlying}</span>` : ""}
+              ${holding.assetType === "option" && holding.underlying ? `<span class="muted">${t("标的 {symbol}", { symbol: holding.underlying })}</span>` : ""}
             </div>
           </td>
           <td>${holding.platform}</td>
           <td>${holding.market}</td>
-          <td>${holding.quantity}${holding.assetType === "option" ? " 张" : holding.assetType === "cash" ? ` ${holding.currency}` : ""}</td>
+          <td>${holding.quantity}${holding.assetType === "option" ? ` ${t("张")}` : holding.assetType === "cash" ? ` ${holding.currency}` : ""}</td>
           <td>
             <div class="asset-meta">
               <strong>${formatMoney(metrics.costValueBase)}</strong>
               <span class="muted">
                 ${
                   holding.assetType === "cash"
-                    ? `现金面额 ${holding.quantity} ${holding.currency}`
+                    ? t("现金面额 {amount} {currency}", { amount: holding.quantity, currency: holding.currency })
                     : holding.assetType === "option" && holding.positionSide === "short"
-                      ? "收取权利金"
-                      : "建仓价格"
+                      ? t("收取权利金")
+                      : t("建仓价格")
                 }
                 ${holding.assetType === "cash" ? "" : `${formatUnitPrice(holding.costPrice)} ${holding.currency}`}
               </span>
@@ -1072,10 +1083,10 @@ function renderTable(summary) {
               <span class="muted">
                 ${
                   holding.assetType === "cash"
-                    ? `兑美元汇率 ${holding.fxRate}`
+                    ? t("兑美元汇率 {rate}", { rate: holding.fxRate })
                     : holding.assetType === "option" && holding.positionSide === "short"
-                      ? "当前回补负债"
-                      : "当前价格"
+                      ? t("当前回补负债")
+                      : t("当前价格")
                 }
                 ${holding.assetType === "cash" ? "" : `${formatUnitPrice(holding.currentPrice)} ${holding.currency}`}
               </span>
@@ -1090,7 +1101,7 @@ function renderTable(summary) {
           <td>${allocation.toFixed(2)}%</td>
           <td>
             <div class="table-actions">
-              <button class="inline-button" data-action="open-actions" data-id="${holding.id}">更多</button>
+              <button class="inline-button" data-action="open-actions" data-id="${holding.id}">${t("更多")}</button>
             </div>
           </td>
         </tr>
@@ -1105,7 +1116,7 @@ function renderMobileHoldings(summary) {
   const filteredHoldings = getFilteredHoldings();
 
   if (!filteredHoldings.length) {
-    mobileHoldingsList.innerHTML = `<article class="mobile-holding-card"><p class="empty-row">当前没有持仓，已平仓记录可以去“历史已清仓”里查看。</p></article>`;
+    mobileHoldingsList.innerHTML = `<article class="mobile-holding-card"><p class="empty-row">${t("当前没有持仓，已平仓记录可以去“历史已清仓”里查看。")}</p></article>`;
     return;
   }
 
@@ -1137,37 +1148,37 @@ function renderMobileHoldings(summary) {
               <span class="muted">${holding.name}</span>
               <div class="chip-row">
                 <span class="chip">${getAssetTypeLabel(holding.assetType)}</span>
-                ${holding.assetType === "cash" && Number(holding.quantity || 0) < 0 ? `<span class="chip chip-sync-warning">负现金</span>` : ""}
+                ${holding.assetType === "cash" && Number(holding.quantity || 0) < 0 ? `<span class="chip chip-sync-warning">${t("负现金")}</span>` : ""}
                 <span class="chip">${holding.platform}</span>
                 <span class="chip">${holding.market}</span>
                 ${getSyncBadge(holding)}
               </div>
             </div>
-            <button class="inline-button" data-action="open-actions" data-id="${holding.id}">更多</button>
+            <button class="inline-button" data-action="open-actions" data-id="${holding.id}">${t("更多")}</button>
           </div>
           <div class="mobile-holding-main">
             <div class="mobile-holding-meta">
-              <span>数量 / 张数</span>
-              <strong>${holding.quantity}${holding.assetType === "option" ? " 张" : holding.assetType === "cash" ? ` ${holding.currency}` : ""}</strong>
+              <span>${t("数量 / 张数")}</span>
+              <strong>${holding.quantity}${holding.assetType === "option" ? ` ${t("张")}` : holding.assetType === "cash" ? ` ${holding.currency}` : ""}</strong>
             </div>
             <div class="mobile-holding-meta">
-              <span>仓位</span>
+              <span>${t("仓位")}</span>
               <strong>${allocation.toFixed(2)}%</strong>
             </div>
             <div class="mobile-holding-stat">
-              <span>成本</span>
+              <span>${t("成本")}</span>
               <strong>${formatMoney(metrics.costValueBase)}</strong>
             </div>
             <div class="mobile-holding-stat">
-              <span>市值</span>
+              <span>${t("市值")}</span>
               <strong>${formatMoney(metrics.marketValueBase)}</strong>
             </div>
             <div class="mobile-holding-stat">
-              <span>盈亏</span>
+              <span>${t("盈亏")}</span>
               <strong class="${metrics.pnlBase >= 0 ? "gain" : "loss"}">${formatMoney(metrics.pnlBase)}</strong>
             </div>
             <div class="mobile-holding-stat">
-              <span>收益率</span>
+              <span>${t("收益率")}</span>
               <strong class="${metrics.pnlBase >= 0 ? "gain" : "loss"}">${formatPercent(metrics.pnlRate)}</strong>
             </div>
           </div>
@@ -1185,7 +1196,7 @@ function renderTransactionsTable() {
   if (!rows.length) {
     transactionsTableBody.innerHTML = `
       <tr>
-        <td colspan="11" class="empty-row">还没有交易流水，先做一次加仓、减仓或清仓后，这里就会开始累积记录。</td>
+        <td colspan="11" class="empty-row">${t("还没有交易流水，先做一次加仓、减仓或清仓后，这里就会开始累积记录。")}</td>
       </tr>
     `;
     return;
@@ -1216,7 +1227,7 @@ function renderTransactionsTable() {
         <td>
           ${
             ["OPENING_BALANCE", "ADD_POSITION", "REDUCE_POSITION", "CLOSE_POSITION", "SNAPSHOT_ADJUSTMENT"].includes(transaction.transactionType)
-              ? `<button class="inline-button delete" data-action="revert-transaction" data-id="${transaction.id}">撤销</button>`
+              ? `<button class="inline-button delete" data-action="revert-transaction" data-id="${transaction.id}">${t("撤销")}</button>`
               : "-"
           }
         </td>
@@ -1234,7 +1245,7 @@ function renderClosedHoldingsTable() {
   if (!rows.length) {
     closedHoldingsTableBody.innerHTML = `
       <tr>
-        <td colspan="7" class="empty-row">还没有已清仓仓位，完成一次清仓后这里会自动归档。</td>
+        <td colspan="7" class="empty-row">${t("还没有已清仓仓位，完成一次清仓后这里会自动归档。")}</td>
       </tr>
     `;
     return;
@@ -1274,7 +1285,7 @@ function renderRealizedPnlTable() {
   if (!rows.length) {
     realizedPnlTableBody.innerHTML = `
       <tr>
-        <td colspan="9" class="empty-row">还没有已实现盈亏记录，完成一次减仓或清仓后这里会自动出现。</td>
+        <td colspan="9" class="empty-row">${t("还没有已实现盈亏记录，完成一次减仓或清仓后这里会自动出现。")}</td>
       </tr>
     `;
     return;
@@ -1322,20 +1333,20 @@ function renderReviewMetricsSection() {
     reviewCash.textContent = formatMoney(reviewMetrics?.currentCashUsd || 0);
   }
   if (reviewWinRate) {
-    reviewWinRate.textContent = `胜率 ${formatPercent(reviewMetrics?.winRate || 0)}`;
+    reviewWinRate.textContent = t("胜率 {rate}", { rate: formatPercent(reviewMetrics?.winRate || 0) });
   }
 
   if (!reviewMetricsList) return;
   const metrics = reviewMetrics || {};
   const hasDistinctWorstTrade = Number(metrics.closedTrades || 0) > 1;
   const items = [
-    { title: "总盈亏", caption: "已实现 + 未实现", value: formatMoney(metrics.totalPnlUsd || 0), tone: (metrics.totalPnlUsd || 0) >= 0 ? "gain" : "loss" },
-    { title: "已完成交易", caption: `盈利 ${metrics.winningTrades || 0} / 亏损 ${metrics.losingTrades || 0} / 持平 ${metrics.flatTrades || 0}`, value: String(metrics.closedTrades || 0) },
-    { title: "平均盈利交易", caption: "仅统计已实现盈利交易", value: formatMoney(metrics.avgWinUsd || 0), tone: "gain" },
-    { title: "平均亏损交易", caption: "仅统计已实现亏损交易", value: formatMoney(metrics.avgLossUsd || 0), tone: "loss" },
-    { title: "最佳交易", caption: metrics.bestTrade ? `${metrics.bestTrade.symbol} · ${metrics.bestTrade.platform} · ${formatDate(metrics.bestTrade.recognizedDate)}` : "暂无", value: formatMoney(metrics.bestTrade?.realizedPnlUsd || 0), tone: "gain" },
+    { title: t("总盈亏"), caption: t("已实现 + 未实现"), value: formatMoney(metrics.totalPnlUsd || 0), tone: (metrics.totalPnlUsd || 0) >= 0 ? "gain" : "loss" },
+    { title: "已完成交易", caption: t("盈利 {wins} / 亏损 {losses} / 持平 {flat}", { wins: metrics.winningTrades || 0, losses: metrics.losingTrades || 0, flat: metrics.flatTrades || 0 }), value: String(metrics.closedTrades || 0) },
+    { title: t("平均盈利交易"), caption: t("仅统计已实现盈利交易"), value: formatMoney(metrics.avgWinUsd || 0), tone: "gain" },
+    { title: t("平均亏损交易"), caption: t("仅统计已实现亏损交易"), value: formatMoney(metrics.avgLossUsd || 0), tone: "loss" },
+    { title: t("最佳交易"), caption: metrics.bestTrade ? `${metrics.bestTrade.symbol} · ${metrics.bestTrade.platform} · ${formatDate(metrics.bestTrade.recognizedDate)}` : t("暂无"), value: formatMoney(metrics.bestTrade?.realizedPnlUsd || 0), tone: "gain" },
     ...(hasDistinctWorstTrade
-      ? [{ title: "最差交易", caption: metrics.worstTrade ? `${metrics.worstTrade.symbol} · ${metrics.worstTrade.platform} · ${formatDate(metrics.worstTrade.recognizedDate)}` : "暂无", value: formatMoney(metrics.worstTrade?.realizedPnlUsd || 0), tone: "loss" }]
+      ? [{ title: t("最差交易"), caption: metrics.worstTrade ? `${metrics.worstTrade.symbol} · ${metrics.worstTrade.platform} · ${formatDate(metrics.worstTrade.recognizedDate)}` : t("暂无"), value: formatMoney(metrics.worstTrade?.realizedPnlUsd || 0), tone: "loss" }]
       : []),
   ];
 
@@ -1443,7 +1454,7 @@ function renderSparkline(container, series, key, label) {
 
   if (sorted.length < 2) {
     container.className = "sparkline-card empty-state";
-    container.textContent = `还没有足够的${label}快照。`;
+    container.textContent = t("还没有足够的{label}快照。", { label });
     return;
   }
 
@@ -1466,15 +1477,15 @@ function renderSparkline(container, series, key, label) {
     </svg>
     <div class="sparkline-meta">
       <div class="sparkline-meta-block">
-        <span>起点</span>
+        <span>${t("起点")}</span>
         <strong>${formatMoney(first)}</strong>
       </div>
       <div class="sparkline-meta-block">
-        <span>最新</span>
+        <span>${t("最新")}</span>
         <strong>${formatMoney(last)}</strong>
       </div>
       <div class="sparkline-meta-block">
-        <span>变化</span>
+        <span>${t("变化")}</span>
         <strong class="${delta >= 0 ? "gain" : "loss"}">${formatMoney(delta)}</strong>
       </div>
     </div>
@@ -1485,7 +1496,7 @@ function renderNavSeriesChart() {
   if (!navSeriesChart) return;
   if (!navSeries.length) {
     navSeriesChart.className = "nav-chart empty-state";
-    navSeriesChart.textContent = "还没有历史净值曲线，系统会从今天开始持续沉淀。";
+    navSeriesChart.textContent = t("还没有历史净值曲线，系统会从今天开始持续沉淀。");
     return;
   }
 
@@ -1516,9 +1527,9 @@ function renderNavSeriesChart() {
       <path d="${path}" fill="none" stroke="url(#navLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
     </svg>
     <div class="nav-chart-meta">
-      <span>最低净值 ${formatMoney(min)}</span>
-      <span>最高净值 ${formatMoney(max)}</span>
-      <span>最新净值 ${formatMoney(points.at(-1)?.value || 0)}</span>
+      <span>${t("最低净值 {value}", { value: formatMoney(min) })}</span>
+      <span>${t("最高净值 {value}", { value: formatMoney(max) })}</span>
+      <span>${t("最新净值 {value}", { value: formatMoney(points.at(-1)?.value || 0) })}</span>
     </div>
   `;
 }
@@ -1528,7 +1539,7 @@ function renderReviewDrawdownCard() {
   const stats = computeNavStats();
   if (stats.sorted.length < 2) {
     reviewDrawdownCard.className = "stack-list empty-state";
-    reviewDrawdownCard.textContent = "还没有足够的净值快照来计算最大回撤。";
+    reviewDrawdownCard.textContent = t("还没有足够的净值快照来计算最大回撤。");
     return;
   }
 
@@ -1536,15 +1547,15 @@ function renderReviewDrawdownCard() {
   reviewDrawdownCard.innerHTML = `
     <article class="stack-item">
       <div>
-        <strong class="stack-title">最大回撤</strong>
-        <span class="stack-caption">从 ${formatDate(stats.peakDate)} 到 ${formatDate(stats.troughDate)}</span>
+        <strong class="stack-title">${t("最大回撤")}</strong>
+        <span class="stack-caption">${t("从 {from} 到 {to}", { from: formatDate(stats.peakDate), to: formatDate(stats.troughDate) })}</span>
       </div>
       <strong class="stack-value loss">${formatPercent(stats.maxDrawdownPct)}</strong>
     </article>
     <article class="stack-item">
       <div>
-        <strong class="stack-title">回撤金额</strong>
-        <span class="stack-caption">峰值净值到低点净值的回落幅度</span>
+        <strong class="stack-title">${t("回撤金额")}</strong>
+        <span class="stack-caption">${t("峰值净值到低点净值的回落幅度")}</span>
       </div>
       <strong class="stack-value loss">${formatMoney(stats.maxDrawdownValue)}</strong>
     </article>
@@ -1556,14 +1567,14 @@ function renderReturnBandChart() {
   const stats = computeNavStats();
   if (stats.sorted.length < 2) {
     reviewReturnBandChart.className = "mini-chart empty-state";
-    reviewReturnBandChart.textContent = "还没有足够的收益区间图表数据。";
+    reviewReturnBandChart.textContent = t("还没有足够的收益区间图表数据。");
     return;
   }
 
   const items = [
-    { title: "区间收益", caption: "首个快照到最新快照", value: stats.periodReturnPct },
-    { title: "最佳日收益", caption: "单日净值变动最大正值", value: stats.bestDayReturnPct },
-    { title: "最差日收益", caption: "单日净值变动最大负值", value: stats.worstDayReturnPct },
+    { title: t("区间收益"), caption: t("首个快照到最新快照"), value: stats.periodReturnPct },
+    { title: t("最佳日收益"), caption: t("单日净值变动最大正值"), value: stats.bestDayReturnPct },
+    { title: t("最差日收益"), caption: t("单日净值变动最大负值"), value: stats.worstDayReturnPct },
   ];
   const maxAbs = Math.max(...items.map((item) => Math.abs(item.value)), 1);
 
@@ -1614,7 +1625,7 @@ function renderAssetTypePnlChart() {
 
   if (!rows.length) {
     assetTypePnlChart.className = "mini-chart empty-state";
-    assetTypePnlChart.textContent = "还没有足够的资产类型收益对比数据。";
+    assetTypePnlChart.textContent = t("还没有足够的资产类型收益对比数据。");
     return;
   }
 
@@ -1629,7 +1640,7 @@ function renderAssetTypePnlChart() {
             <article class="pnl-bar-row">
               <div class="pnl-bar-label">
                 <strong>${getAssetTypeLabel(item.assetType)}</strong>
-                <span>已实现 + 未实现</span>
+                <span>${t("已实现 + 未实现")}</span>
               </div>
               <div class="pnl-bar-track">
                 <span class="pnl-bar-fill ${item.pnl >= 0 ? "gain" : "loss"}" style="width:${width}"></span>
@@ -1648,7 +1659,7 @@ function renderNavSeriesTable() {
   if (!navSeries.length) {
     navSeriesTableBody.innerHTML = `
       <tr>
-        <td colspan="7" class="empty-row">还没有历史净值快照，系统会从今天开始持续沉淀。</td>
+        <td colspan="7" class="empty-row">${t("还没有历史净值快照，系统会从今天开始持续沉淀。")}</td>
       </tr>
     `;
     return;
@@ -1675,14 +1686,14 @@ function renderDashboard() {
   const summary = summarizeHoldings(activeHoldings);
   updateSummaryCards(summary);
   renderFilters();
-  renderAllocationList(assetAllocation, Object.entries(summary.byAssetType), { stock: "股票", option: "期权", cash: "现金", crypto: "加密货币", macro: "贵金属 / 外汇" }, summary.totalMarketValue);
+  renderAllocationList(assetAllocation, Object.entries(summary.byAssetType), { stock: t("股票"), option: t("期权"), cash: t("现金"), crypto: t("加密货币"), macro: t("贵金属 / 外汇") }, summary.totalMarketValue);
   renderAllocationList(platformAllocation, Object.entries(summary.byPlatform), {}, summary.totalMarketValue);
-  renderRingChart(assetAllocationChart, Object.entries(summary.byAssetType), { stock: "股票", option: "期权", cash: "现金", crypto: "加密货币", macro: "贵金属 / 外汇" }, summary.totalMarketValue);
+  renderRingChart(assetAllocationChart, Object.entries(summary.byAssetType), { stock: t("股票"), option: t("期权"), cash: t("现金"), crypto: t("加密货币"), macro: t("贵金属 / 外汇") }, summary.totalMarketValue);
   renderRingChart(platformAllocationChart, Object.entries(summary.byPlatform), {}, summary.totalMarketValue);
   renderGapList(summary.gaps);
-  renderSparkline(overviewNavTrend, navSeries, "navUsd", "净值");
-  renderSparkline(overviewCashTrend, navSeries, "cashUsd", "现金");
-  renderSparkline(overviewPnlTrend, navSeries, "totalPnlUsd", "盈亏");
+  renderSparkline(overviewNavTrend, navSeries, "navUsd", t("净值"));
+  renderSparkline(overviewCashTrend, navSeries, "cashUsd", t("现金"));
+  renderSparkline(overviewPnlTrend, navSeries, "totalPnlUsd", t("盈亏"));
   renderTable(summary);
   renderTransactionsTable();
   renderClosedHoldingsTable();
@@ -1768,15 +1779,15 @@ function resetForm() {
   setCurrencyValue("USD");
   syncHoldingFxRateField({ force: true });
   updateFormForAssetType();
-  setPriceLookupStatus("填好代码、市场和币种后，系统会先查数据库缓存，未命中时再请求 Yahoo Finance 代理服务，包括 XAUUSD / XAGUSD 这类贵金属映射。");
+  setPriceLookupStatus(t("填好代码、市场和币种后，系统会先查数据库缓存，未命中时再从 Yahoo Finance 获取，包括 XAUUSD / XAGUSD 这类贵金属映射。"));
 }
 
 function closeHoldingModal() {
   activeHoldingMode = "create";
   resetForm();
-  if (holdingModalTitle) holdingModalTitle.textContent = "新增持仓";
-  if (holdingModalSubtitle) holdingModalSubtitle.textContent = "录入每个平台上的股票、期权、现金和加密货币持仓。";
-  if (holdingSubmitBtn) holdingSubmitBtn.textContent = "保存持仓";
+  if (holdingModalTitle) holdingModalTitle.textContent = t("新增持仓");
+  if (holdingModalSubtitle) holdingModalSubtitle.textContent = t("录入每个平台上的股票、期权、现金和加密货币持仓。");
+  if (holdingSubmitBtn) holdingSubmitBtn.textContent = t("保存持仓");
   holdingModal?.classList.add("is-hidden");
   holdingModal?.setAttribute("aria-hidden", "true");
 }
@@ -1787,13 +1798,13 @@ function openHoldingModal(mode = "create", holding = null) {
 
   if (mode === "edit" && holding) {
     populateForm(holding);
-    if (holdingModalTitle) holdingModalTitle.textContent = "编辑持仓";
-    if (holdingModalSubtitle) holdingModalSubtitle.textContent = "修改这条持仓后，系统会同步更新快照、行情和账本关联。";
-    if (holdingSubmitBtn) holdingSubmitBtn.textContent = "保存修改";
+    if (holdingModalTitle) holdingModalTitle.textContent = t("编辑持仓");
+    if (holdingModalSubtitle) holdingModalSubtitle.textContent = t("修改这条持仓后，系统会同步更新快照、行情和账本关联。");
+    if (holdingSubmitBtn) holdingSubmitBtn.textContent = t("保存修改");
   } else {
-    if (holdingModalTitle) holdingModalTitle.textContent = "新增持仓";
-    if (holdingModalSubtitle) holdingModalSubtitle.textContent = "录入每个平台上的股票、期权、现金和加密货币持仓。";
-    if (holdingSubmitBtn) holdingSubmitBtn.textContent = "保存持仓";
+    if (holdingModalTitle) holdingModalTitle.textContent = t("新增持仓");
+    if (holdingModalSubtitle) holdingModalSubtitle.textContent = t("录入每个平台上的股票、期权、现金和加密货币持仓。");
+    if (holdingSubmitBtn) holdingSubmitBtn.textContent = t("保存持仓");
   }
 
   holdingModal?.classList.remove("is-hidden");
@@ -1827,10 +1838,10 @@ function updateFormForAssetType() {
   if (isOption) {
     positionSideField.classList.remove("is-hidden");
     optionFields.classList.remove("is-hidden");
-    quantityLabel.textContent = "持仓张数";
-    costPriceLabel.textContent = "开仓权利金";
-    currentPriceLabel.textContent = "当前权利金";
-    fxRateLabel.textContent = "兑美元汇率";
+    quantityLabel.textContent = t("持仓张数");
+    costPriceLabel.textContent = t("开仓权利金");
+    currentPriceLabel.textContent = t("当前权利金");
+    fxRateLabel.textContent = t("兑美元汇率");
     costPriceField.classList.remove("is-hidden");
     currentPriceField.classList.remove("is-hidden");
     if (fields.market.value === "CRYPTO") fields.market.value = "US";
@@ -1838,8 +1849,8 @@ function updateFormForAssetType() {
   } else if (isCash) {
     positionSideField.classList.add("is-hidden");
     optionFields.classList.add("is-hidden");
-    quantityLabel.textContent = "现金金额";
-    fxRateLabel.textContent = "兑美元汇率";
+    quantityLabel.textContent = t("现金金额");
+    fxRateLabel.textContent = t("兑美元汇率");
     costPriceField.classList.add("is-hidden");
     currentPriceField.classList.add("is-hidden");
     fields.costPrice.value = "1";
@@ -1851,17 +1862,17 @@ function updateFormForAssetType() {
   } else {
     positionSideField.classList.add("is-hidden");
     optionFields.classList.add("is-hidden");
-    quantityLabel.textContent = "持仓数量";
-    costPriceLabel.textContent = "成本价";
-    currentPriceLabel.textContent = "现价";
-    fxRateLabel.textContent = "汇率到基准币";
+    quantityLabel.textContent = t("持仓数量");
+    costPriceLabel.textContent = t("成本价");
+    currentPriceLabel.textContent = t("现价");
+    fxRateLabel.textContent = t("汇率到基准币");
     costPriceField.classList.remove("is-hidden");
     currentPriceField.classList.remove("is-hidden");
     if (isMacro) {
-      quantityLabel.textContent = "持仓数量";
-      costPriceLabel.textContent = "成本价";
-      currentPriceLabel.textContent = "现价";
-      fxRateLabel.textContent = "兑美元汇率";
+      quantityLabel.textContent = t("持仓数量");
+      costPriceLabel.textContent = t("成本价");
+      currentPriceLabel.textContent = t("现价");
+      fxRateLabel.textContent = t("兑美元汇率");
     }
   }
 
@@ -1890,7 +1901,7 @@ function populateForm(holding) {
   fields.contractMultiplier.value = holding.contractMultiplier || 100;
   syncHoldingFxRateField({ force: Number(holding.fxRate || 0) === 1 });
   updateFormForAssetType();
-  setPriceLookupStatus("已载入这条持仓，修改代码或关键字段后可重新获取 T-1 价格。");
+  setPriceLookupStatus(t("已载入这条持仓，修改代码或关键字段后可重新获取 T-1 价格。"));
 }
 
 const BASE_PATH = document.documentElement.dataset.basePath || "";
@@ -1906,11 +1917,11 @@ async function request(url, options = {}) {
   });
 
   if (!response.ok) {
-    let message = "请求失败";
+    let message = t("请求失败");
     let status = response.status;
     try {
       const payload = await response.json();
-      message = payload.error || message;
+      message = payload.error ? t(payload.error) : message;
     } catch {
       message = response.statusText || message;
     }
@@ -1956,18 +1967,18 @@ function setAuthenticatedState(user) {
   logoutBtn.classList.toggle("is-hidden", !authenticated);
 
   if (authenticated) {
-    userBadge.textContent = `当前用户：${user.username}`;
-    setAuthStatus(consumePendingAuthNotice() || "登录成功，你现在看到的只会是自己的持仓数据。", "success");
+    userBadge.textContent = t("当前用户：{name}", { name: user.username });
+    setAuthStatus(consumePendingAuthNotice() || t("登录成功，你现在看到的只会是自己的持仓数据。"), "success");
     dashboard.scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
-    userBadge.textContent = "请先登录后查看个人投资总览";
+    userBadge.textContent = t("请先登录后查看个人投资总览");
     holdings = [];
     transactions = [];
     realizedPnlEntries = [];
     reviewMetrics = null;
     navSeries = [];
     renderDashboard();
-    setSyncStatus("登录后可同步和查看属于你自己的持仓。");
+    setSyncStatus(t("登录后可同步和查看属于你自己的持仓。"));
   }
 }
 
@@ -2004,7 +2015,7 @@ function setPriceLookupStatus(message, tone = "", source = null) {
   if (!priceLookupSource) return;
 
   if (source?.url) {
-    priceLookupSource.innerHTML = `参考来源：<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title || source.url)}</a>`;
+    priceLookupSource.innerHTML = `${t("参考来源：")}<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title || source.url)}</a>`;
     priceLookupSource.className = "sync-status";
   } else {
     priceLookupSource.textContent = "";
@@ -2080,7 +2091,7 @@ async function lookupT1PriceViaBridge({ silent = false } = {}) {
   const holding = buildHoldingDraft();
   if (!canLookupPrice(holding)) {
     if (!silent) {
-      setPriceLookupStatus("请先补全代码、市场、币种，以及期权所需的标的、行权价和到期日。", "warning");
+      setPriceLookupStatus(t("请先补全代码、市场、币种，以及期权所需的标的、行权价和到期日。"), "warning");
     }
     return null;
   }
@@ -2088,7 +2099,7 @@ async function lookupT1PriceViaBridge({ silent = false } = {}) {
   const requestId = ++priceLookupRequestId;
   if (lookupPriceBtn) lookupPriceBtn.disabled = true;
   if (!silent) {
-    setPriceLookupStatus("正在获取最近一个交易日收盘价...");
+    setPriceLookupStatus(t("正在获取最近一个交易日收盘价..."));
   }
 
   try {
@@ -2102,22 +2113,22 @@ async function lookupT1PriceViaBridge({ silent = false } = {}) {
     }
 
     if (!snapshot?.found || snapshot.currentPrice == null) {
-      const message = snapshot?.notes || "未能返回可靠价格。";
+      const message = snapshot?.notes || t("未能返回可靠价格。");
       setPriceLookupStatus(message, "warning");
       return snapshot;
     }
 
     applyLookupSnapshot(snapshot);
-    const dateLabel = snapshot.priceDate ? `，收盘日 ${snapshot.priceDate}` : "";
-    const sourceLabel = snapshot.cacheHit ? "数据库缓存" : (snapshot.source || "Yahoo Finance");
+    const dateLabel = snapshot.priceDate ? t("，收盘日 {date}", { date: snapshot.priceDate }) : "";
+    const sourceLabel = snapshot.cacheHit ? t("数据库缓存") : (snapshot.source || "Yahoo Finance");
     setPriceLookupStatus(
-      `已回填 T-1 价格${dateLabel}，来源 ${sourceLabel}。`,
+      t("已回填 T-1 价格{date}，来源 {source}。", { date: dateLabel, source: sourceLabel }),
       "success"
     );
     return snapshot;
   } catch (error) {
     if (requestId === priceLookupRequestId && !silent) {
-      setPriceLookupStatus(`行情获取失败：${error.message}`, "warning");
+      setPriceLookupStatus(t("行情获取失败：{message}", { message: error.message }), "warning");
     }
     throw error;
   } finally {
@@ -2141,7 +2152,7 @@ function scheduleAutoPriceLookup() {
 async function refreshLatestPrices() {
   if (!currentUser) return;
   refreshPricesBtn.disabled = true;
-  setSyncStatus("正在同步 T-1 收盘价...");
+  setSyncStatus(t("正在同步 T-1 收盘价..."));
 
   try {
     const result = await request("/api/prices/refresh", { method: "POST" });
@@ -2155,21 +2166,21 @@ async function refreshLatestPrices() {
     renderDashboard();
 
     const warnings = Array.isArray(result.warnings) ? result.warnings : [];
-    const prefix = `已同步 ${result.updatedCount || 0} 条持仓的 T-1 价格`;
+    const synced = t("已同步 {count} 条持仓的 T-1 价格。", { count: result.updatedCount || 0 });
 
     if (warnings.length) {
-      console.warn("行情同步警告：", warnings);
-      setSyncStatus(`${prefix}。`, "warning");
+      console.warn(t("行情同步警告："), warnings);
+      setSyncStatus(synced, "warning");
     } else {
-      setSyncStatus(`${prefix}。`, "success");
+      setSyncStatus(synced, "success");
     }
   } catch (error) {
     if (error.status === 401) {
       setAuthenticatedState(null);
-      setAuthStatus("登录已失效，请重新登录。", "warning");
+      setAuthStatus(t("登录已失效，请重新登录。"), "warning");
       return;
     }
-    setSyncStatus(`T-1 行情同步失败，继续显示数据库中的上次价格：${error.message}`, "warning");
+    setSyncStatus(t("T-1 行情同步失败，继续显示数据库中的上次价格：{message}", { message: error.message }), "warning");
     await refreshHoldings();
   } finally {
     refreshPricesBtn.disabled = false;
@@ -2469,27 +2480,27 @@ function getHoldingActionOptions(holding) {
   if (holding.status !== "CLOSED" && holding.assetType === "option") {
     options.push({
       action: "option-expire",
-      label: "到期作废",
-      description: "按期权到期关闭仓位，并把剩余未实现盈亏转成已实现盈亏。",
+      label: t("到期作废"),
+      description: t("按期权到期关闭仓位，并把剩余未实现盈亏转成已实现盈亏。"),
     });
     options.push({
       action: "option-settlement",
-      label: holding.positionSide === "short" ? "指派结算" : "行权结算",
-      description: "把期权结算同步到股票、现金和交易流水。",
+      label: holding.positionSide === "short" ? t("指派结算") : t("行权结算"),
+      description: t("把期权结算同步到股票、现金和交易流水。"),
     });
   }
   if (holding.status !== "CLOSED") {
-    options.push({ action: "add-position", label: "加仓", description: "补录一笔新的买入 / 增持交易。" });
+    options.push({ action: "add-position", label: t("加仓"), description: t("补录一笔新的买入 / 增持交易。") });
   }
   if (holding.status !== "CLOSED" && holding.assetType !== "cash") {
-    options.push({ action: "reduce-position", label: "减仓", description: "部分减仓，并自动计算已实现盈亏。" });
+    options.push({ action: "reduce-position", label: t("减仓"), description: t("部分减仓，并自动计算已实现盈亏。") });
   }
   if (holding.status !== "CLOSED") {
-    options.push({ action: "close-position", label: "清仓", description: "把当前持仓全部平掉。" });
+    options.push({ action: "close-position", label: t("清仓"), description: t("把当前持仓全部平掉。") });
   }
-  options.push({ action: "refresh-price", label: "刷新", description: "单独刷新这条持仓的最新行情。" });
-  options.push({ action: "edit", label: "编辑", description: "修改这条持仓的基础信息。" });
-  options.push({ action: "delete", label: "删除", description: "彻底删除这条持仓记录。", danger: true });
+  options.push({ action: "refresh-price", label: t("刷新"), description: t("单独刷新这条持仓的最新行情。") });
+  options.push({ action: "edit", label: t("编辑"), description: t("修改这条持仓的基础信息。") });
+  options.push({ action: "delete", label: t("删除"), description: t("彻底删除这条持仓记录。"), danger: true });
   return options;
 }
 
@@ -2526,11 +2537,11 @@ function openHoldingActionsModal(holding) {
 function openOptionSettlementModal(holding) {
   activeOptionSettlementHoldingId = holding.id;
   const isAssignment = holding.positionSide === "short";
-  const actionLabel = isAssignment ? "被指派" : "行权";
+  const actionLabel = isAssignment ? t("被指派") : t("行权");
   const shareQuantity = Number(holding.quantity || 0) * (Number(holding.contractMultiplier || 1) || 1);
 
   optionSettlementActionLabel.value = `${actionLabel} ${(holding.optionType || "call").toUpperCase()}`;
-  optionSettlementSymbol.value = `${holding.symbol} · 标的 ${holding.underlying}`;
+  optionSettlementSymbol.value = `${holding.symbol} · ${t("标的 {symbol}", { symbol: holding.underlying })}`;
   optionSettlementQuantityInput.value = String(holding.quantity || "");
   optionSettlementShareQuantity.value = String(shareQuantity || 0);
   optionSettlementStrikePrice.value = `${holding.strikePrice || 0} ${holding.currency}`;
@@ -2540,8 +2551,8 @@ function openOptionSettlementModal(holding) {
   optionSettlementNotes.value = "";
   setOptionSettlementStatus(
     isAssignment
-      ? "提交后会按被指派逻辑同步股票交割、现金变动和账本。"
-      : "提交后会按行权逻辑同步股票交割、现金变动和账本。"
+      ? t("提交后会按被指派逻辑同步股票交割、现金变动和账本。")
+      : t("提交后会按行权逻辑同步股票交割、现金变动和账本。")
   );
 
   optionSettlementModal.classList.remove("is-hidden");
@@ -2619,7 +2630,7 @@ function openCashFlowModal(mode) {
   cashFlowTargetFxRate.value = suggestFxRateForCurrency(cashFlowTargetCurrency.value);
 
   const isTransfer = mode === "transfer";
-  cashFlowActionLabel.value = isTransfer ? "账户间转账" : "换汇";
+  cashFlowActionLabel.value = isTransfer ? t("账户间转账") : t("换汇");
   cashFlowPlatformField.classList.toggle("is-hidden", isTransfer);
   cashFlowSourcePlatformField.classList.toggle("is-hidden", !isTransfer);
   cashFlowTargetPlatformField.classList.toggle("is-hidden", !isTransfer);
@@ -2629,8 +2640,8 @@ function openCashFlowModal(mode) {
 
   setCashFlowStatus(
     isTransfer
-      ? "适合记录卓锐 -> IBKR 这类同币种跨平台划转。系统会同时写转出和转入两笔现金流水。"
-      : "适合同平台内换汇，例如 IBKR 的 HKD -> USD。系统会同时写换出和换入两笔现金流水。"
+      ? t("适合记录卓锐 -> IBKR 这类同币种跨平台划转。系统会同时写转出和转入两笔现金流水。")
+      : t("适合同平台内换汇，例如 IBKR 的 HKD -> USD。系统会同时写换出和换入两笔现金流水。")
   );
   syncCashFlowDerivedFields();
 
@@ -2643,8 +2654,8 @@ function openTradeModal(holding, action) {
   activeTradeHoldingId = holding.id;
   activeTradeAction = action;
 
-  const actionLabel = action === "add" ? "加仓" : action === "reduce" ? "减仓" : "清仓";
-  const quantityLabel = holding.assetType === "option" ? "张数" : "数量";
+  const actionLabel = action === "add" ? t("加仓") : action === "reduce" ? t("减仓") : t("清仓");
+  const quantityLabel = holding.assetType === "option" ? t("张数") : t("数量");
   const isClose = action === "close";
   const defaultUnitPrice = Number(holding.currentPrice || 0) || Number(holding.costPrice || 0) || 0;
 
@@ -2652,9 +2663,9 @@ function openTradeModal(holding, action) {
   tradeSymbol.value = `${holding.symbol} · ${holding.name}`;
   tradeQuantityLabel.textContent = quantityLabel;
   if (tradeUnitPriceLabel) {
-    tradeUnitPriceLabel.textContent = isClose ? "清仓价格" : "成交价";
+    tradeUnitPriceLabel.textContent = isClose ? t("清仓价格") : t("成交价");
   }
-  tradeUnitPriceInput.placeholder = isClose ? "请输入清仓价格" : "请输入成交价";
+  tradeUnitPriceInput.placeholder = isClose ? t("请输入清仓价格") : t("请输入成交价");
   tradeQuantityField.classList.toggle("is-hidden", isClose);
   tradeQuantityInput.required = !isClose;
   tradeQuantityInput.value = isClose ? "" : action === "reduce" ? String(holding.quantity || "") : "";
@@ -2663,7 +2674,7 @@ function openTradeModal(holding, action) {
   tradeFeeInput.value = "";
   tradeTaxInput.value = "";
   tradeNotesInput.value = "";
-  setTradeStatus(`填写${actionLabel}信息后，系统会自动更新持仓快照和账本。`);
+  setTradeStatus(t("填写{action}信息后，系统会自动更新持仓快照和账本。", { action: actionLabel }));
   tradeModal.classList.remove("is-hidden");
   tradeModal.setAttribute("aria-hidden", "false");
   window.setTimeout(() => {
@@ -2708,7 +2719,7 @@ function handleHoldingAction(target, action) {
 
   if (action === "option-expire") {
     const confirmed = window.confirm(
-      `确定把 ${target.symbol} 标记为到期作废吗？\n\n这会关闭对应期权持仓，并把剩余未实现盈亏转成已实现盈亏。不会新增一笔现金流。`
+      t("确定把 {symbol} 标记为到期作废吗？\n\n这会关闭对应期权持仓，并把剩余未实现盈亏转成已实现盈亏。不会新增一笔现金流。", { symbol: target.symbol })
     );
     if (!confirmed) return;
 
@@ -2717,7 +2728,7 @@ function handleHoldingAction(target, action) {
       body: JSON.stringify({
         quantity: target.quantity,
         tradeDate: getTodayInShanghai(),
-        notes: "到期作废",
+        notes: t("到期作废"),
       }),
     })
       .then(async (result) => {
@@ -2732,9 +2743,9 @@ function handleHoldingAction(target, action) {
         reviewMetrics = await request("/api/review-metrics");
         navSeries = await request("/api/nav-series");
         renderDashboard();
-        setSyncStatus(`${target.symbol} 已按到期作废处理。`, "success");
+        setSyncStatus(t("{symbol} 已按到期作废处理。", { symbol: target.symbol }), "success");
       })
-      .catch((error) => window.alert(error.message || "期权到期处理失败"));
+      .catch((error) => window.alert(error.message || t("期权到期处理失败")));
     return;
   }
 
@@ -2749,7 +2760,7 @@ function handleHoldingAction(target, action) {
         renderDashboard();
         if (fields.id.value === target.id) resetForm();
       })
-      .catch((error) => window.alert(error.message || "删除失败"));
+      .catch((error) => window.alert(error.message || t("删除失败")));
     return;
   }
 
@@ -2760,14 +2771,14 @@ function handleHoldingAction(target, action) {
         renderDashboard();
         if (Array.isArray(result.warnings) && result.warnings.length) {
           console.warn(`单条行情刷新警告(${target.symbol})：`, result.warnings);
-          setSyncStatus(`${target.symbol} 行情刷新已完成。`, "warning");
+          setSyncStatus(t("{symbol} 行情刷新已完成。", { symbol: target.symbol }), "warning");
         } else {
-          setSyncStatus(`${target.symbol} 行情刷新成功。`, "success");
+          setSyncStatus(t("{symbol} 行情刷新成功。", { symbol: target.symbol }), "success");
         }
       })
       .catch((error) => {
         console.warn(`单条行情刷新失败(${target.symbol})：`, error.message || error);
-        setSyncStatus(`${target.symbol} 行情刷新失败。`, "warning");
+        setSyncStatus(t("{symbol} 行情刷新失败。", { symbol: target.symbol }), "warning");
       });
   }
 }
@@ -2777,20 +2788,20 @@ async function continueAuth(username, password) {
   const normalizedPassword = String(password || "");
 
   if (!normalizedUsername) {
-    setAuthStatus("请输入用户名。", "warning");
+    setAuthStatus(t("请输入用户名。"), "warning");
     authUsername.focus();
     return;
   }
 
   if (normalizedPassword.length < 6) {
-    setAuthStatus("密码至少需要 6 位。", "warning");
+    setAuthStatus(t("密码至少需要 6 位。"), "warning");
     authPassword.focus();
     return;
   }
 
   authSubmitBtn.disabled = true;
-  authSubmitBtn.textContent = "正在进入...";
-  setAuthStatus("正在验证账号信息...", "");
+  authSubmitBtn.textContent = t("正在进入...");
+  setAuthStatus(t("正在验证账号信息..."), "");
 
   try {
     const payload = await request("/api/auth/entry", {
@@ -2802,16 +2813,16 @@ async function continueAuth(username, password) {
     });
     const successMessage =
       payload.mode === "register" && payload.claimedLegacyData
-        ? "注册成功，系统已将历史未归属持仓自动归到这个首个账户。"
+        ? t("注册成功，系统已将历史未归属持仓自动归到这个首个账户。")
         : payload.mode === "register"
-          ? "注册成功，已自动登录。"
-          : "登录成功。";
+          ? t("注册成功，已自动登录。")
+          : t("登录成功。");
     storePendingAuthNotice(successMessage);
     setAuthStatus(successMessage, "success");
     window.location.reload();
   } finally {
     authSubmitBtn.disabled = false;
-    authSubmitBtn.textContent = "继续";
+    authSubmitBtn.textContent = t("继续");
   }
 }
 
@@ -2823,7 +2834,7 @@ async function logout() {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  saveHolding().catch((error) => window.alert(error.message || "保存失败"));
+  saveHolding().catch((error) => window.alert(error.message || t("保存失败")));
 });
 
 authForm.addEventListener("submit", (event) => {
@@ -2833,24 +2844,24 @@ authForm.addEventListener("submit", (event) => {
       authForm.reset();
     })
     .catch((error) => {
-      setAuthStatus(error.message || "登录 / 注册失败", "warning");
+      setAuthStatus(error.message || t("登录 / 注册失败"), "warning");
     });
 });
 
 cancelEditBtn.addEventListener("click", closeHoldingModal);
 logoutBtn.addEventListener("click", () => {
   logout().catch((error) => {
-    setAuthStatus(error.message || "退出失败", "warning");
+    setAuthStatus(error.message || t("退出失败"), "warning");
   });
 });
 refreshPricesBtn.addEventListener("click", () => {
   refreshLatestPrices().catch((error) => {
-    setSyncStatus(`T-1 行情同步失败：${error.message}`, "warning");
+    setSyncStatus(t("T-1 行情同步失败：{message}", { message: error.message }), "warning");
   });
 });
 refreshPricesBtnInline?.addEventListener("click", () => {
   refreshLatestPrices().catch((error) => {
-    setSyncStatus(`T-1 行情同步失败：${error.message}`, "warning");
+    setSyncStatus(t("T-1 行情同步失败：{message}", { message: error.message }), "warning");
   });
 });
 fields.assetType.addEventListener("change", updateFormForAssetType);
@@ -2882,22 +2893,22 @@ lookupPriceBtn?.addEventListener("click", () => {
 
 loadSampleBtn.addEventListener("click", () => {
   importHoldings(sampleHoldings.map((item) => ({ ...item, id: generateUuid() }))).catch((error) =>
-    window.alert(error.message || "载入示例数据失败")
+    window.alert(error.message || t("载入示例数据失败"))
   );
 });
 loadSampleBtnInline?.addEventListener("click", () => {
   importHoldings(sampleHoldings.map((item) => ({ ...item, id: generateUuid() }))).catch((error) =>
-    window.alert(error.message || "载入示例数据失败")
+    window.alert(error.message || t("载入示例数据失败"))
   );
 });
 
 resetBtn.addEventListener("click", () => {
-  if (!window.confirm("确定要清空当前全部持仓吗？")) return;
-  importHoldings([]).catch((error) => window.alert(error.message || "清空失败"));
+  if (!window.confirm(t("确定要清空当前全部持仓吗？"))) return;
+  importHoldings([]).catch((error) => window.alert(error.message || t("清空失败")));
 });
 resetBtnInline?.addEventListener("click", () => {
-  if (!window.confirm("确定要清空当前全部持仓吗？")) return;
-  importHoldings([]).catch((error) => window.alert(error.message || "清空失败"));
+  if (!window.confirm(t("确定要清空当前全部持仓吗？"))) return;
+  importHoldings([]).catch((error) => window.alert(error.message || t("清空失败")));
 });
 
 exportBtn.addEventListener("click", () => {
@@ -2926,7 +2937,7 @@ importFileInput.addEventListener("change", async (event) => {
   try {
     const content = await file.text();
     const parsed = JSON.parse(content);
-    if (!Array.isArray(parsed)) throw new Error("导入文件格式不正确");
+    if (!Array.isArray(parsed)) throw new Error(t("导入文件格式不正确"));
 
     await importHoldings(
       parsed.map((item) => ({
@@ -2935,7 +2946,7 @@ importFileInput.addEventListener("change", async (event) => {
       }))
     );
   } catch (error) {
-    window.alert(error.message || "导入失败，请检查 JSON 文件");
+    window.alert(error.message || t("导入失败，请检查 JSON 文件"));
   } finally {
     importFileInput.value = "";
   }
@@ -2948,7 +2959,7 @@ importFileInputInline?.addEventListener("change", async (event) => {
   try {
     const content = await file.text();
     const parsed = JSON.parse(content);
-    if (!Array.isArray(parsed)) throw new Error("导入文件格式不正确");
+    if (!Array.isArray(parsed)) throw new Error(t("导入文件格式不正确"));
 
     await importHoldings(
       parsed.map((item) => ({
@@ -2957,7 +2968,7 @@ importFileInputInline?.addEventListener("change", async (event) => {
       }))
     );
   } catch (error) {
-    window.alert(error.message || "导入失败，请检查 JSON 文件");
+    window.alert(error.message || t("导入失败，请检查 JSON 文件"));
   } finally {
     importFileInputInline.value = "";
   }
@@ -3033,17 +3044,17 @@ tradeForm?.addEventListener("submit", async (event) => {
   const taxAmount = Number(tradeTaxInput.value || 0);
 
   if (!isClose && (!Number.isFinite(quantity) || quantity <= 0)) {
-    setTradeStatus("数量必须大于 0。", "warning");
+    setTradeStatus(t("数量必须大于 0。"), "warning");
     return;
   }
 
   if (!Number.isFinite(unitPrice) || unitPrice < 0) {
-    setTradeStatus("成交价必须是有效数字。", "warning");
+    setTradeStatus(t("成交价必须是有效数字。"), "warning");
     return;
   }
 
   tradeSubmitBtn.disabled = true;
-  setTradeStatus("正在提交交易并更新账本...", "");
+  setTradeStatus(t("正在提交交易并更新账本..."), "");
 
   try {
     const payload = {
@@ -3063,16 +3074,16 @@ tradeForm?.addEventListener("submit", async (event) => {
     const realizedPnl = Number(result?.realizedPnlUsd || 0);
 
     if (activeTradeAction === "add") {
-      setSyncStatus(`${holding.symbol} 已完成加仓。`, "success");
+      setSyncStatus(t("{symbol} 已完成加仓。", { symbol: holding.symbol }), "success");
     } else if (activeTradeAction === "reduce") {
-      setSyncStatus(`${holding.symbol} 已完成减仓，已实现盈亏 ${formatMoney(realizedPnl)}。`, "success");
+      setSyncStatus(t("{symbol} 已完成减仓，已实现盈亏 {pnl}。", { symbol: holding.symbol, pnl: formatMoney(realizedPnl) }), "success");
     } else {
-      setSyncStatus(`${holding.symbol} 已完成清仓，已实现盈亏 ${formatMoney(realizedPnl)}。`, "success");
+      setSyncStatus(t("{symbol} 已完成清仓，已实现盈亏 {pnl}。", { symbol: holding.symbol, pnl: formatMoney(realizedPnl) }), "success");
     }
 
     closeTradeModal();
   } catch (error) {
-    setTradeStatus(error.message || "交易提交失败", "warning");
+    setTradeStatus(error.message || t("交易提交失败"), "warning");
   } finally {
     tradeSubmitBtn.disabled = false;
   }
@@ -3092,12 +3103,12 @@ cashFlowForm?.addEventListener("submit", async (event) => {
   const amount = Number(cashFlowSourceAmount.value);
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    setCashFlowStatus("金额必须大于 0。", "warning");
+    setCashFlowStatus(t("金额必须大于 0。"), "warning");
     return;
   }
 
   cashFlowSubmitBtn.disabled = true;
-  setCashFlowStatus("正在写入现金流水并更新账户余额...", "");
+  setCashFlowStatus(t("正在写入现金流水并更新账户余额..."), "");
 
   try {
     if (activeCashFlowMode === "transfer") {
@@ -3111,14 +3122,14 @@ cashFlowForm?.addEventListener("submit", async (event) => {
         fxRate: Number(cashFlowFxRate.value || 0) || undefined,
       });
       setSyncStatus(
-        `${result.sourcePlatform} -> ${result.targetPlatform} 的 ${sourceCurrency} 转账已记账。`,
+        t("{from} -> {to} 的 {currency} 转账已记账。", { from: result.sourcePlatform, to: result.targetPlatform, currency: sourceCurrency }),
         "success"
       );
     } else if (activeCashFlowMode === "fx") {
       const toCurrency = cashFlowTargetCurrency.value;
       const toAmount = Number(cashFlowTargetAmount.value);
       if (!Number.isFinite(toAmount) || toAmount <= 0) {
-        setCashFlowStatus("换入金额必须大于 0。", "warning");
+        setCashFlowStatus(t("换入金额必须大于 0。"), "warning");
         cashFlowSubmitBtn.disabled = false;
         return;
       }
@@ -3134,14 +3145,14 @@ cashFlowForm?.addEventListener("submit", async (event) => {
         toFxRate: Number(cashFlowTargetFxRate.value || 0) || undefined,
       });
       setSyncStatus(
-        `${result.platform} 已记录 ${result.fromCurrency} -> ${result.toCurrency} 换汇。`,
+        t("{platform} 已记录 {from} -> {to} 换汇。", { platform: result.platform, from: result.fromCurrency, to: result.toCurrency }),
         "success"
       );
     }
 
     closeCashFlowModal();
   } catch (error) {
-    setCashFlowStatus(error.message || "现金动作提交失败", "warning");
+    setCashFlowStatus(error.message || t("现金动作提交失败"), "warning");
   } finally {
     cashFlowSubmitBtn.disabled = false;
   }
@@ -3169,12 +3180,12 @@ optionSettlementForm?.addEventListener("submit", async (event) => {
   const taxAmount = Number(optionSettlementTax.value || 0);
 
   if (!Number.isFinite(quantity) || quantity <= 0) {
-    setOptionSettlementStatus("合约张数必须大于 0。", "warning");
+    setOptionSettlementStatus(t("合约张数必须大于 0。"), "warning");
     return;
   }
 
   optionSettlementSubmitBtn.disabled = true;
-  setOptionSettlementStatus("正在处理期权结算并同步股票、现金和账本...", "");
+  setOptionSettlementStatus(t("正在处理期权结算并同步股票、现金和账本..."), "");
 
   try {
     const result = await submitOptionSettlement(holding, {
@@ -3187,12 +3198,12 @@ optionSettlementForm?.addEventListener("submit", async (event) => {
     });
 
     setSyncStatus(
-      `${holding.symbol} 已完成${holding.positionSide === "short" ? "指派" : "行权"}，同步了 ${result.shareQuantity || 0} 股标的资产。`,
+      (holding.positionSide === "short" ? t("{symbol} 已完成指派，同步了 {shares} 股标的资产。", { symbol: holding.symbol, shares: result.shareQuantity || 0 }) : t("{symbol} 已完成行权，同步了 {shares} 股标的资产。", { symbol: holding.symbol, shares: result.shareQuantity || 0 })),
       "success"
     );
     closeOptionSettlementModal();
   } catch (error) {
-    setOptionSettlementStatus(error.message || "期权结算失败", "warning");
+    setOptionSettlementStatus(error.message || t("期权结算失败"), "warning");
   } finally {
     optionSettlementSubmitBtn.disabled = false;
   }
@@ -3240,16 +3251,16 @@ transactionsTableBody?.addEventListener("click", async (event) => {
   if (!transaction) return;
 
   const confirmed = window.confirm(
-    `确定要撤销 ${transaction.symbol || "这条"}${getTransactionTypeLabel(transaction.transactionType)}流水吗？\n\n目前只支持撤销该持仓的最新一笔初始录入、加仓、减仓、清仓或快照调整。`
+    t("确定要撤销 {symbol} 的{type}流水吗？\n\n目前只支持撤销该持仓的最新一笔初始录入、加仓、减仓、清仓或快照调整。", { symbol: transaction.symbol || "", type: getTransactionTypeLabel(transaction.transactionType) })
   );
   if (!confirmed) return;
 
   button.disabled = true;
   try {
     await revertHoldingTransaction(transaction);
-    setSyncStatus(`${transaction.symbol || "该标的"} 的错误流水已撤销。`, "success");
+    setSyncStatus(t("{symbol} 的错误流水已撤销。", { symbol: transaction.symbol || "" }), "success");
   } catch (error) {
-    window.alert(error.message || "撤销失败");
+    window.alert(error.message || t("撤销失败"));
   } finally {
     button.disabled = false;
   }
@@ -3328,5 +3339,5 @@ loadPublicConfig()
   })
   .catch((error) => {
     setAuthenticatedState(null);
-    setAuthStatus(`无法初始化登录状态：${error.message}`, "warning");
+    setAuthStatus(t("无法初始化登录状态：{message}", { message: error.message }), "warning");
   });
