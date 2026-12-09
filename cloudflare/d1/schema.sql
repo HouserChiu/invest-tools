@@ -6,8 +6,11 @@ CREATE TABLE IF NOT EXISTS users (
   invite_code TEXT UNIQUE,
   invited_by TEXT,
   password_hash TEXT NOT NULL,
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- aitrd.xyz account this user belongs to; password_hash is legacy and unused.
+  account_id TEXT
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_account_id ON users(account_id);
 
 CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY,

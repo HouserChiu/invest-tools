@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/theme.css?v=20261209" />
     <script src="/lang.js?v=20261209" defer></script>
   </head>
-  <body class="portfolio-page" data-page="<%= page.pageKey %>">
+  <body class="portfolio-page is-auth-pending" data-page="<%= page.pageKey %>">
     <% const isTransactionsPage = page.pageKey === "portfolio-transactions"; %>
     <% const isHistoryPage = page.pageKey === "portfolio-history"; %>
     <% const isRealizedPnlPage = page.pageKey === "portfolio-realized-pnl"; %>
@@ -47,6 +47,16 @@
         </nav>
 
         <div class="page-shell portfolio-shell">
+          <% const activeSubnav = portfolioSubnav.find((item) => item.active) || portfolioSubnav[0]; %>
+          <% const pageSummaries = {
+            "portfolio": "所有平台、所有币种的持仓，按美元汇总。",
+            "portfolio-transactions": "每一笔开仓、加仓、减仓、清仓和现金流，按时间倒序。",
+            "portfolio-history": "已经完全退出的仓位，按标的、平台和盈亏复盘。",
+            "portfolio-realized-pnl": "已经落袋的收益和亏损，逐笔可查。",
+            "portfolio-review": "净值走势、回撤、胜率和最佳 / 最差交易。"
+          }; %>
+          <% const signInHref = "/account?next=" + encodeURIComponent("/tools/investment-tracker" + currentPath); %>
+          <% const signUpHref = "/account?mode=signup&next=" + encodeURIComponent("/tools/investment-tracker" + currentPath); %>
           <div class="portfolio-layout">
             <aside class="portfolio-directory card" aria-label="持仓工具目录">
               <div class="card-heading">
@@ -62,67 +72,114 @@
             </aside>
 
             <div class="portfolio-main">
-          <header class="hero">
-            <div class="hero-copy">
-              <p class="eyebrow"><%= page.hero.eyebrow %></p>
-              <h1><%= page.hero.title %></h1>
-              <p class="hero-text"><%= page.hero.description %></p>
-              <div class="badge-row">
-                <% (page.hero.badges || []).forEach((badge) => { %>
-                  <span><%= badge %></span>
-                <% }) %>
-              </div>
-            </div>
+              <div class="auth-pending" aria-hidden="true"><span class="spinner"></span></div>
 
-            <section class="quick-actions card">
-              <div class="card-heading">
-                <h2>当前状态</h2>
-                <p id="user-badge">请先登录后查看个人投资总览</p>
-              </div>
-              <div class="action-row user-actions">
-                <button id="logout-btn" class="ghost-button is-hidden">退出登录</button>
-              </div>
-              <div class="status-block">
-                <span class="status-chip">美元总账</span>
-                <span class="status-chip">T-1 行情</span>
-                <span class="status-chip">Yahoo Finance</span>
-              </div>
-              <div class="legacy-actions is-hidden" aria-hidden="true">
-                <button id="refresh-prices-btn" class="ghost-button">刷新行情</button>
-                <button id="load-sample-btn" class="ghost-button">载入示例数据</button>
-                <button id="reset-btn" class="ghost-button danger">清空当前数据</button>
-                <button id="export-btn" class="ghost-button">导出 JSON</button>
-                <label class="import-label ghost-button" for="import-file">导入 JSON</label>
-                <input id="import-file" type="file" accept="application/json" hidden />
-              </div>
-              <p id="sync-status" class="sync-status">页面刷新时会先从数据库缓存同步股票、期权、加密货币和贵金属 / 外汇的 T-1 价格，未命中时再从 Yahoo Finance 获取。</p>
-            </section>
-          </header>
+              <!-- Signed in: compact header, then the dashboard below. -->
+              <header class="page-header">
+                <div class="page-header-copy">
+                  <h1><%= activeSubnav.label %></h1>
+                  <p><%= pageSummaries[page.pageKey] || "" %></p>
+                </div>
+                <div class="page-header-account">
+                  <span id="user-badge" class="user-badge"></span>
+                  <button id="logout-btn" class="ghost-button" type="button">退出登录</button>
+                </div>
+                <p id="sync-status" class="sync-status">页面刷新时会先从数据库缓存同步股票、期权、加密货币和贵金属 / 外汇的 T-1 价格，未命中时再从 Yahoo Finance 获取。</p>
+                <div class="legacy-actions is-hidden" aria-hidden="true">
+                  <button id="refresh-prices-btn" class="ghost-button">刷新行情</button>
+                  <button id="load-sample-btn" class="ghost-button">载入示例数据</button>
+                  <button id="reset-btn" class="ghost-button danger">清空当前数据</button>
+                  <button id="export-btn" class="ghost-button">导出 JSON</button>
+                  <label class="import-label ghost-button" for="import-file">导入 JSON</label>
+                  <input id="import-file" type="file" accept="application/json" hidden />
+                </div>
+              </header>
 
-          <section id="auth-panel" class="auth-panel card">
-            <div class="card-heading">
-              <h2>登录 / 注册</h2>
-              <p>每个用户只会看到自己的持仓数据</p>
-            </div>
+              <!-- Signed out: what the tool is and how to start. -->
+              <div id="landing" class="landing">
+                <section class="landing-hero">
+                  <div class="landing-hero-copy">
+                    <p class="eyebrow">投资收益管理</p>
+                    <h1>所有账户的持仓，汇总成一本账。</h1>
+                    <p class="landing-lede">股票、期权、现金和加密货币分散在不同券商、交易所和币种里。在这里统一记录，自动换算成美元，算清每一笔的真实盈亏。</p>
+                    <div class="landing-actions">
+                      <a class="primary-button" href="<%= signInHref %>" data-site-root>登录开始使用</a>
+                      <a class="ghost-button" href="<%= signUpHref %>" data-site-root>免费注册</a>
+                    </div>
+                    <p class="landing-note">使用 aitrd.xyz 账户登录，一个账户即可使用全部工具。</p>
+                  </div>
+                  <figure class="landing-preview">
+                    <img src="/assets/portfolio-preview.png" alt="持仓总览界面：总资产、现金、持仓市值和资产分布" width="1200" height="1037" loading="lazy" />
+                  </figure>
+                </section>
 
-            <div class="auth-layout">
-              <form id="auth-form" class="auth-form" novalidate>
-                <h3>输入账号后自动登录 / 注册</h3>
-                <label>
-                  用户名
-                  <input id="auth-username" type="text" autocomplete="username" />
-                </label>
-                <label>
-                  密码
-                  <input id="auth-password" type="password" autocomplete="current-password" />
-                </label>
-                <p class="form-hint">输入用户名和密码后，已存在用户会直接登录；新用户会自动注册并登录。每个账户的数据相互独立。</p>
-                <button id="auth-submit-btn" type="submit" class="primary-button">继续</button>
-              </form>
-            </div>
+                <section class="landing-section">
+                  <div class="landing-section-head">
+                    <h2>它能帮你做什么</h2>
+                    <p>为同时在多个平台投资的人设计：记账要准，看盘要快，复盘要有依据。</p>
+                  </div>
+                  <div class="landing-features">
+                    <article>
+                      <h3>跨平台、多币种</h3>
+                      <p>盈透、富途、老虎、OKX……每个平台按各自币种记录，统一换算成美元汇总。</p>
+                    </article>
+                    <article>
+                      <h3>交易即记账</h3>
+                      <p>加仓、减仓、清仓时自动维护持仓批次，已实现盈亏逐笔入账，不再手算成本。</p>
+                    </article>
+                    <article>
+                      <h3>完整支持期权</h3>
+                      <p>买方、卖方、行权、被指派和到期作废都能处理，股票交割和现金变动同步入账。</p>
+                    </article>
+                    <article>
+                      <h3>现金去向清楚</h3>
+                      <p>账户间转账、同平台换汇都有完整流水，每个平台的现金余额始终对得上。</p>
+                    </article>
+                    <article>
+                      <h3>一键更新行情</h3>
+                      <p>从 Yahoo Finance 获取 T-1 收盘价，结果会缓存，下次刷新更快。</p>
+                    </article>
+                    <article>
+                      <h3>复盘有依据</h3>
+                      <p>资产与平台分布、目标仓位偏差、每日净值、最大回撤、胜率和最佳 / 最差交易。</p>
+                    </article>
+                  </div>
+                </section>
 
-            <p id="auth-status" class="sync-status">登录后才能查看、编辑和同步属于你自己的持仓。</p>
-          </section>
+                <section class="landing-section">
+                  <div class="landing-section-head">
+                    <h2>三步开始</h2>
+                  </div>
+                  <ol class="landing-steps">
+                    <li>
+                      <span class="landing-step-index">01</span>
+                      <h3>登录</h3>
+                      <p>用 aitrd.xyz 账户登录，没有账户就免费注册一个。</p>
+                    </li>
+                    <li>
+                      <span class="landing-step-index">02</span>
+                      <h3>录入持仓</h3>
+                      <p>逐条添加现有持仓，或导入 JSON。也可以先载入示例数据看看效果。</p>
+                    </li>
+                    <li>
+                      <span class="landing-step-index">03</span>
+                      <h3>日常记账</h3>
+                      <p>之后每次交易、转账和换汇都在这里记录，盈亏和净值自动更新。</p>
+                    </li>
+                  </ol>
+                </section>
+
+                <section class="landing-section landing-privacy">
+                  <div>
+                    <h2>你的数据只属于你</h2>
+                    <p>每个账户的数据相互隔离，别人看不到。随时可以导出 JSON 备份，也可以一键清空。密码加密存储，登录会话只保存哈希值。</p>
+                  </div>
+                  <div class="landing-actions">
+                    <a class="primary-button" href="<%= signInHref %>" data-site-root>登录开始使用</a>
+                    <a class="ghost-button" href="<%= signUpHref %>" data-site-root>免费注册</a>
+                  </div>
+                </section>
+              </div>
 
           <section id="dashboard" class="dashboard is-hidden">
             <section class="summary-grid <%= (isTransactionsPage || isHistoryPage || isRealizedPnlPage || isReviewPage) ? 'is-hidden' : '' %>">
@@ -1028,6 +1085,6 @@
       </main>
     </div>
 
-    <script src="/portfolio-app.js?v=20261209-i18n"></script>
+    <script src="/portfolio-app.js?v=20261209-accounts"></script>
   </body>
 </html>

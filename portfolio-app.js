@@ -181,13 +181,9 @@ const sampleHoldings = [
 ];
 
 const form = document.querySelector("#holding-form");
-const authPanel = document.querySelector("#auth-panel");
 const dashboard = document.querySelector("#dashboard");
-const authForm = document.querySelector("#auth-form");
-const authSubmitBtn = document.querySelector("#auth-submit-btn");
 const logoutBtn = document.querySelector("#logout-btn");
 const userBadge = document.querySelector("#user-badge");
-const authStatus = document.querySelector("#auth-status");
 const cancelEditBtn = document.querySelector("#cancel-edit-btn");
 const refreshPricesBtn = document.querySelector("#refresh-prices-btn");
 const refreshPricesBtnInline = document.querySelector("#refresh-prices-btn-inline");
@@ -244,7 +240,6 @@ const mobileSort = document.querySelector("#mobile-sort");
 const mobileHoldingsList = document.querySelector("#mobile-holdings-list");
 const topbar = document.querySelector(".topbar");
 const topbarToggle = document.querySelector(".topbar-toggle");
-const AUTH_SUCCESS_STORAGE_KEY = "portfolio_auth_success_notice";
 const txFilterType = document.querySelector("#tx-filter-type");
 const txFilterAssetType = document.querySelector("#tx-filter-asset-type");
 const txFilterPlatform = document.querySelector("#tx-filter-platform");
@@ -255,8 +250,6 @@ const closedSearch = document.querySelector("#closed-search");
 const rpFilterAssetType = document.querySelector("#rp-filter-asset-type");
 const rpFilterPlatform = document.querySelector("#rp-filter-platform");
 const rpSearch = document.querySelector("#rp-search");
-const authUsername = document.querySelector("#auth-username");
-const authPassword = document.querySelector("#auth-password");
 const openHoldingModalBtn = document.querySelector("#open-holding-modal-btn");
 const openTransferModalBtn = document.querySelector("#open-transfer-modal-btn");
 const openFxModalBtn = document.querySelector("#open-fx-modal-btn");
@@ -1934,51 +1927,27 @@ async function request(url, options = {}) {
   return response.json();
 }
 
-function setAuthStatus(message, tone = "") {
-  authStatus.textContent = message;
-  authStatus.className = `sync-status ${tone}`.trim();
-}
-
-function consumePendingAuthNotice() {
-  try {
-    const message = sessionStorage.getItem(AUTH_SUCCESS_STORAGE_KEY);
-    if (!message) return null;
-    sessionStorage.removeItem(AUTH_SUCCESS_STORAGE_KEY);
-    return message;
-  } catch {
-    return null;
-  }
-}
-
-function storePendingAuthNotice(message) {
-  try {
-    sessionStorage.setItem(AUTH_SUCCESS_STORAGE_KEY, message);
-  } catch {
-    // Ignore storage failures and continue without persisted message.
-  }
-}
-
+// Sign-in happens on the shared aitrd.xyz account page; this page only reacts
+// to whether the session cookie resolved to a user.
 function setAuthenticatedState(user) {
   currentUser = user;
   const authenticated = Boolean(user);
 
-  authPanel.classList.toggle("is-hidden", authenticated);
+  document.body.classList.remove("is-auth-pending");
+  document.body.classList.toggle("is-signed-in", authenticated);
+  document.body.classList.toggle("is-signed-out", !authenticated);
   dashboard.classList.toggle("is-hidden", !authenticated);
-  logoutBtn.classList.toggle("is-hidden", !authenticated);
 
   if (authenticated) {
-    userBadge.textContent = t("当前用户：{name}", { name: user.username });
-    setAuthStatus(consumePendingAuthNotice() || t("登录成功，你现在看到的只会是自己的持仓数据。"), "success");
-    dashboard.scrollIntoView({ behavior: "smooth", block: "start" });
+    userBadge.textContent = user.email || user.username;
   } else {
-    userBadge.textContent = t("请先登录后查看个人投资总览");
+    userBadge.textContent = "";
     holdings = [];
     transactions = [];
     realizedPnlEntries = [];
     reviewMetrics = null;
     navSeries = [];
     renderDashboard();
-    setSyncStatus(t("登录后可同步和查看属于你自己的持仓。"));
   }
 }
 
@@ -2177,7 +2146,6 @@ async function refreshLatestPrices() {
   } catch (error) {
     if (error.status === 401) {
       setAuthenticatedState(null);
-      setAuthStatus(t("登录已失效，请重新登录。"), "warning");
       return;
     }
     setSyncStatus(t("T-1 行情同步失败，继续显示数据库中的上次价格：{message}", { message: error.message }), "warning");
@@ -2783,53 +2751,10 @@ function handleHoldingAction(target, action) {
   }
 }
 
-async function continueAuth(username, password) {
-  const normalizedUsername = String(username || "").trim();
-  const normalizedPassword = String(password || "");
-
-  if (!normalizedUsername) {
-    setAuthStatus(t("请输入用户名。"), "warning");
-    authUsername.focus();
-    return;
-  }
-
-  if (normalizedPassword.length < 6) {
-    setAuthStatus(t("密码至少需要 6 位。"), "warning");
-    authPassword.focus();
-    return;
-  }
-
-  authSubmitBtn.disabled = true;
-  authSubmitBtn.textContent = t("正在进入...");
-  setAuthStatus(t("正在验证账号信息..."), "");
-
-  try {
-    const payload = await request("/api/auth/entry", {
-      method: "POST",
-      body: JSON.stringify({
-        username: normalizedUsername,
-        password: normalizedPassword,
-      }),
-    });
-    const successMessage =
-      payload.mode === "register" && payload.claimedLegacyData
-        ? t("注册成功，系统已将历史未归属持仓自动归到这个首个账户。")
-        : payload.mode === "register"
-          ? t("注册成功，已自动登录。")
-          : t("登录成功。");
-    storePendingAuthNotice(successMessage);
-    setAuthStatus(successMessage, "success");
-    window.location.reload();
-  } finally {
-    authSubmitBtn.disabled = false;
-    authSubmitBtn.textContent = t("继续");
-  }
-}
-
 async function logout() {
-  await request("/api/auth/logout", { method: "POST" });
-  setAuthenticatedState(null);
-  resetForm();
+  // The account service lives at the site root, outside this app's base path.
+  await fetch("/api/account/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  window.location.reload();
 }
 
 form.addEventListener("submit", (event) => {
@@ -2837,21 +2762,10 @@ form.addEventListener("submit", (event) => {
   saveHolding().catch((error) => window.alert(error.message || t("保存失败")));
 });
 
-authForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  continueAuth(authUsername.value, authPassword.value)
-    .then(() => {
-      authForm.reset();
-    })
-    .catch((error) => {
-      setAuthStatus(error.message || t("登录 / 注册失败"), "warning");
-    });
-});
-
 cancelEditBtn.addEventListener("click", closeHoldingModal);
 logoutBtn.addEventListener("click", () => {
   logout().catch((error) => {
-    setAuthStatus(error.message || t("退出失败"), "warning");
+    setSyncStatus(error.message || t("退出失败"), "warning");
   });
 });
 refreshPricesBtn.addEventListener("click", () => {
@@ -3328,7 +3242,6 @@ window.addEventListener("scroll", updateFloatingHoldingsHeaderVisibility, { pass
 window.addEventListener("resize", updateFloatingHoldingsHeaderVisibility);
 
 resetForm();
-setAuthenticatedState(null);
 loadPublicConfig()
   .then(() => loadSession())
   .then((user) => {
@@ -3339,5 +3252,5 @@ loadPublicConfig()
   })
   .catch((error) => {
     setAuthenticatedState(null);
-    setAuthStatus(t("无法初始化登录状态：{message}", { message: error.message }), "warning");
+    console.error(t("无法初始化登录状态：{message}", { message: error.message }));
   });

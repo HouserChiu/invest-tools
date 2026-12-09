@@ -25,10 +25,18 @@
       "binding": "DB",
       "database_name": "global-wealth-routes",
       "database_id": "c12b9fd7-657b-4ef4-98f0-46b561d6672b"
+    },
+    {
+      // Shared aitrd.xyz accounts (owned by the aitrd-home Worker).
+      "binding": "ACCOUNTS",
+      "database_name": "aitrd-accounts",
+      "database_id": "c93faf45-1876-48d5-98a3-df9d575f8b28"
     }
   ],
   "vars": {
     "BASE_PATH": "/tools/investment-tracker",
+    "APEX_HOST": "aitrd.xyz",
+    "CANONICAL_HOST": "www.aitrd.xyz",
     "LEGACY_API_ORIGIN": "",
     "PUBLIC_HOST": "",
     "PUBLIC_PORT": "0"

@@ -12,12 +12,6 @@ import {
   handleReviewMetricsApi,
 } from "./worker/routes/review-api.mjs";
 import {
-  handleAuthEntryApi,
-  handleAuthLoginApi,
-  handleAuthLogoutApi,
-  handleAuthRegisterApi,
-} from "./worker/routes/auth-write-api.mjs";
-import {
   handleCreateHoldingApi,
   handleDeleteHoldingApi,
   handleImportHoldingsApi,
@@ -145,22 +139,6 @@ async function route(request, env) {
     return handleSessionApi(request, env, { fallback: createLegacyFallback(request, env) });
   }
 
-  if (url.pathname === "/api/auth/entry" && request.method === "POST") {
-    return handleAuthEntryApi(request, env, { fallback: createLegacyFallback(request, env) });
-  }
-
-  if (url.pathname === "/api/auth/register" && request.method === "POST") {
-    return handleAuthRegisterApi(request, env, { fallback: createLegacyFallback(request, env) });
-  }
-
-  if (url.pathname === "/api/auth/login" && request.method === "POST") {
-    return handleAuthLoginApi(request, env, { fallback: createLegacyFallback(request, env) });
-  }
-
-  if (url.pathname === "/api/auth/logout" && request.method === "POST") {
-    return handleAuthLogoutApi(request, env, { fallback: createLegacyFallback(request, env) });
-  }
-
   if (url.pathname === "/api/holdings" && request.method === "GET") {
     return handleHoldingsApi(request, env, { fallback: createLegacyFallback(request, env) });
   }
@@ -265,6 +243,12 @@ export default {
   async fetch(request, env) {
     const basePath = normalizeBasePath(env.BASE_PATH);
     const url = new URL(request.url);
+
+    // Sign-in lives on www.aitrd.xyz; keep the app on the same host.
+    if (env.APEX_HOST && url.hostname === env.APEX_HOST) {
+      url.hostname = env.CANONICAL_HOST;
+      return Response.redirect(url.toString(), 301);
+    }
 
     if (basePath && url.pathname === basePath) {
       return Response.redirect(`${url.origin}${basePath}/${url.search}`, 301);

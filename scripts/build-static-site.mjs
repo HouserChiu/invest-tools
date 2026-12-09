@@ -23,6 +23,7 @@ const STATIC_FILES = [
   "portfolio-legacy.css",
   "theme.css",
   "lang.js",
+  "assets/portfolio-preview.png",
 ];
 
 async function ensureCleanDir(targetDir) {
